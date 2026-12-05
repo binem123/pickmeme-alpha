@@ -1,0 +1,1475 @@
+# PickMeme Alpha 1B
+
+Kiến trúc tự thiết kế, trọng số khởi tạo ngẫu nhiên, tokenizer byte-level BPE tự train, pipeline
+dữ liệu và training tự viết. Không có Qwen, DeepSeek, teacher, adapter hay trọng số pretrained
+bên thứ ba trong repo này.
+
+## Trạng thái
+
+Đây là **nền tảng đãi chạy được**, không phải model đã train xong. Model khởi tạo ngẫu nhiên
+không có năng lực coding; mọi con số trong `docs/` là số đo, không phải tuyên bố.
+
+## Kiến trúc
+
+vocab 65.536 (tied) · d_model 2.048 · 20 layer · 16 head / 4 kv head · head_dim 128 ·
+SwiGLU 5.632 · RoPE theta 1e5 · RMSNorm · max_seq 4.096.
+
+Tổng tham số theo hình học: **1.036.077.056 (~1,04 tỷ)**, script `scripts/verify.py --params`
+đếm lại từ tensor thật và đối chiếu công thức.
+
+## Bộ nhớ thật
+
+1B cần ~17,1 GB (trọng số + gradient + Adam + activation). Máy này có 8 GB RAM, nên **không
+train được 1B** ở đây; `scripts/verify.py --memory` in con số này và từ chối chạy.
+Preset `smoke` (256 chiều, 4 layer) dùng để chứng minh init/forward/backward/checkpoint/resume.
+
+## Lệnh
+
+```bash
+python scripts/verify.py --params          # đếm tham số 1B trên meta device, không cấp phát
+python scripts/verify.py --tokenizer       # train tokenizer từ corpus của repo
+python scripts/verify.py --smoke           # forward/backward/step/checkpoint/resume/generate
+python scripts/verify.py --train --steps N  # train tiếp, resume được, ghi metrics.jsonl
+python scripts/verify.py --eval --suite data/seed/eval_sample.jsonl
+```
+
+`verify.py` ghi báo cáo JSON vào `artifacts/`; mỗi mục PASS chỉ khi phép đo tương ứng thật sự
+chạy và đạt. Nếu không đạt, script trả mã lỗi và in lý do.
+
+
+from .data import PackedSFT, batches, read_records, split_records, statistics
+from .eval import TARGETS, generate_text, grade, run_suite
+from .model import (ARCH_1B, ARCH_SMOKE, PRESETS, Attention, Block, PickMemeConfig,
+                    PickMemeLM, RMSNorm, SwiGLU, count_parameters, preset, verify_parameters)
+from .tokenizer import ByteBPETokenizer
+from .train import Trainer, TrainingConfig, load_checkpoint, memory_estimate, save_checkpoint
+
+__all__ = ["PackedSFT", "batches", "read_records", "split_records", "statistics", "TARGETS",
+           "generate_text", "grade", "run_suite", "ARCH_1B", "ARCH_SMOKE", "PRESETS",
+           "Attention", "Block", "PickMemeConfig", "PickMemeLM", "RMSNorm", "SwiGLU",
+           "count_parameters", "preset", "verify_parameters", "ByteBPETokenizer", "Trainer",
+           "TrainingConfig", "load_checkpoint", "memory_estimate", "save_checkpoint"]
+
+
+"""JSONL -> chat template -> packed sequences with assistant-only labels."""
+from __future__ import annotations
+
+import json
+import random
+from pathlib import Path
+from typing import Iterator
+
+import torch
+
+from .tokenizer import EOS_ID, PAD_ID, UNK_ID, ByteBPETokenizer
+
+ROLE_MARK = {"system": "<|system|>", "user": "<|user|>", "assistant": "<|assistant|>"}
+
+
+def read_records(path: str | Path) -> list[dict]:
+    rows: list[dict] = []
+    for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return rows
+
+
+def messages_of(record: dict) -> list[dict]:
+    if isinstance(record.get("messages"), list):
+        return record["messages"]
+    if "prompt" in record and "completion" in record:
+        return [{"role": "user", "content": str(record["prompt"])},
+                {"role": "assistant", "content": str(record["completion"])}]
+    return []
+
+
+def render(record: dict, tokenizer: ByteBPETokenizer) -> list[tuple[list[int], bool]]:
+    segments: list[tuple[list[int], bool]] = []
+    for message in messages_of(record):
+        role = str(message.get("role") or "user")
+        content = str(message.get("content") or "")
+        opener = tokenizer.specials.get(ROLE_MARK.get(role, "<|user|>"), UNK_ID)
+        ids = [opener] + tokenizer.encode(content) + [tokenizer.specials["<|end|>"]]
+        segments.append((ids, role == "assistant"))
+    return segments
+
+
+def pack(segments: list[tuple[list[int], bool]], max_seq_len: int) -> dict | None:
+    input_ids: list[int] = []
+    labels: list[int] = []
+    for ids, is_assistant in segments:
+        ids = ids[:max_seq_len]
+        if len(input_ids) + len(ids) > max_seq_len:
+            input_ids.append(EOS_ID)
+            labels.append(-100)
+            break
+        input_ids.extend(ids)
+        labels.extend(ids if is_assistant else [-100] * len(ids))
+    if not input_ids or all(label == -100 for label in labels):
+        return None
+    attention = [1] * len(input_ids)
+    pad = max_seq_len - len(input_ids)
+    if pad:
+        input_ids.extend([PAD_ID] * pad)
+        labels.extend([-100] * pad)
+        attention.extend([0] * pad)
+    return {"input_ids": input_ids, "labels": labels, "attention_mask": attention}
+
+
+class PackedSFT:
+    def __init__(self, path: str | Path, tokenizer: ByteBPETokenizer, max_seq_len: int,
+                 limit: int = 0) -> None:
+        self.max_seq_len = max_seq_len
+        self.samples: list[dict] = []
+        self.skipped = 0
+        rows = read_records(path)
+        for record in rows[:limit] if limit else rows:
+            packed = pack(render(record, tokenizer), max_seq_len)
+            if packed is None:
+                self.skipped += 1
+            else:
+                self.samples.append(packed)
+
+    def __len__(self) -> int:
+        return len(self.samples)
+
+    def __getitem__(self, index: int) -> dict:
+        return self.samples[index]
+
+
+def collate(samples: list[dict]) -> dict[str, torch.Tensor]:
+    return {"input_ids": torch.tensor([s["input_ids"] for s in samples], dtype=torch.long),
+            "labels": torch.tensor([s["labels"] for s in samples], dtype=torch.long),
+            "attention_mask": torch.tensor([s["attention_mask"] for s in samples],
+                                           dtype=torch.long)}
+
+
+def batches(samples: PackedSFT, batch_size: int, shuffle: bool = True, seed: int = 0
+            ) -> Iterator[dict[str, torch.Tensor]]:
+    order = list(range(len(samples)))
+    if shuffle:
+        random.Random(seed).shuffle(order)
+    for start in range(0, len(order), batch_size):
+        yield collate([samples[index] for index in order[start:start + batch_size]])
+
+
+def split_records(path: str | Path, dev_share: float = 0.1, seed: int = 0
+                  ) -> tuple[list[dict], list[dict]]:
+    rows = read_records(path)
+    random.Random(seed).shuffle(rows)
+    cut = max(1, int(len(rows) * dev_share)) if len(rows) > 1 else 0
+    return rows[cut:], rows[:cut]
+
+
+def statistics(samples: PackedSFT) -> dict:
+    lengths = [sum(s["attention_mask"]) for s in samples.samples]
+    labelled = [sum(1 for label in s["labels"] if label != -100) for s in samples.samples]
+    if not lengths:
+        return {"samples": 0, "skipped": samples.skipped}
+    return {"samples": len(lengths), "skipped": samples.skipped, "tokens": sum(lengths),
+            "labelled_tokens": sum(labelled),
+            "mean_length": round(sum(lengths) / len(lengths), 1),
+            "mean_labelled": round(sum(labelled) / len(labelled) if labelled else 0, 1),
+            "max_seq_len": samples.max_seq_len}
+
+
+"""Evaluation and inference: prompt in, answers graded, everything measured."""
+from __future__ import annotations
+
+import json
+import re
+import time
+from pathlib import Path
+
+import torch
+
+from .model import PickMemeLM
+from .tokenizer import ByteBPETokenizer
+
+TARGETS = {"coding": 0.90, "debugging": 0.80, "reasoning": 0.60,
+           "vietnamese": 0.70, "english": 0.70}
+
+
+def read_suite(path: str | Path) -> list[dict]:
+    rows: list[dict] = []
+    for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return rows
+
+
+def grade(case: dict, answer: str) -> dict:
+    expected = str(case.get("answer") or "")
+    kind = str(case.get("grade") or "exact_word")
+    text = answer.strip()
+    if kind == "numeric":
+        numbers = re.findall(r"-?\d+(?:\.\d+)?", text.replace(",", ""))
+        correct = bool(numbers) and numbers[-1] == expected
+    elif kind == "exact_letter":
+        match = re.search(r"\b([A-D])\b", text.upper())
+        correct = bool(match) and match.group(1) == expected.upper()
+    else:
+        correct = bool(re.search(rf"\b{re.escape(expected.lower())}\b", text.lower()))
+    return {"grade": kind, "expected": expected, "answer": answer[:400], "correct": correct}
+
+
+def chat_ids(tokenizer: ByteBPETokenizer, prompt: str, system: str = "") -> list[int]:
+    ids = [tokenizer.specials["<bos>"]]
+    if system:
+        ids += [tokenizer.specials["<|system|>"]] + tokenizer.encode(system)
+        ids += [tokenizer.specials["<|end|>"]]
+    ids += [tokenizer.specials["<|user|>"]] + tokenizer.encode(prompt)
+    ids += [tokenizer.specials["<|end|>"], tokenizer.specials["<|assistant|>"]]
+    return ids
+
+
+@torch.no_grad()
+def generate_text(model: PickMemeLM, tokenizer: ByteBPETokenizer, prompt: str,
+                  max_new_tokens: int = 32, temperature: float = 0.0, top_k: int = 0,
+                  system: str = "") -> str:
+    model.eval()
+    ids = chat_ids(tokenizer, prompt, system=system)[-model.cfg.max_seq_len:]
+    output = model.generate(torch.tensor([ids], dtype=torch.long), max_new_tokens=max_new_tokens,
+                            temperature=temperature, top_k=top_k,
+                            eos_token_id=tokenizer.specials["<|end|>"])
+    produced = output[0, len(ids):].tolist()
+    stop = tokenizer.specials["<|end|>"]
+    return tokenizer.decode(produced[:produced.index(stop)] if stop in produced else produced)
+
+
+def run_suite(model: PickMemeLM, tokenizer: ByteBPETokenizer, cases: list[dict],
+              max_new_tokens: int = 32, limit: int = 0) -> dict:
+    cases = cases[:limit] if limit else cases
+    started = time.perf_counter()
+    results = []
+    for case in cases:
+        answer = generate_text(model, tokenizer, str(case.get("prompt") or ""),
+                               max_new_tokens=max_new_tokens)
+        graded = grade(case, answer)
+        graded.update({"id": case.get("id"), "suite": case.get("suite")})
+        results.append(graded)
+    by_suite: dict[str, dict] = {}
+    for result in results:
+        suite = str(result.get("suite") or "unknown")
+        bucket = by_suite.setdefault(suite, {"cases": 0, "correct": 0})
+        bucket["cases"] += 1
+        bucket["correct"] += int(result["correct"])
+    for suite, bucket in by_suite.items():
+        bucket["measured"] = round(bucket["correct"] / max(1, bucket["cases"]), 4)
+        bucket["target"] = TARGETS.get(suite)
+        bucket["target_met"] = bucket["target"] is not None and bucket["measured"] >= bucket["target"]
+    return {"cases": len(results), "seconds": round(time.perf_counter() - started, 1),
+            "by_suite": by_suite, "results": results,
+            "honesty": "measured is what this model scored on these cases; target is a goal, "
+                       "and a randomly initialised model answers at chance"}
+
+
+"""PickMeme Alpha model: own config, own layers, own tensors, random init.
+
+Shape: vocab 65536 (tied) · d_model 2048 · 20 layers · 16 heads / 4 kv heads ·
+head_dim 128 · SwiGLU 5632 · RoPE 1e5 · RMSNorm · max_seq 4096.
+Closed form total: 134217728 + 20*45092864 + 2048 = 1036077056 params.
+The counting functions below recount from the real tensors and compare to that.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import asdict, dataclass, replace
+
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+
+@dataclass(frozen=True)
+class PickMemeConfig:
+    vocab_size: int = 65536
+    d_model: int = 2048
+    n_layers: int = 20
+    n_heads: int = 16
+    n_kv_heads: int = 4
+    ffn_hidden: int = 5632
+    max_seq_len: int = 4096
+    rope_theta: float = 100000.0
+    rms_eps: float = 1e-5
+    tie_embeddings: bool = True
+    init_std: float = 0.02
+    pad_token_id: int = 0
+    bos_token_id: int = 1
+    eos_token_id: int = 2
+
+    def __post_init__(self) -> None:
+        if self.n_heads < 1 or self.n_kv_heads < 1:
+            raise ValueError("head counts must be positive")
+        if self.d_model % self.n_heads:
+            raise ValueError("d_model must divide by n_heads")
+        if self.n_heads % self.n_kv_heads:
+            raise ValueError("n_heads must be a multiple of n_kv_heads")
+
+    @property
+    def head_dim(self) -> int:
+        return self.d_model // self.n_heads
+
+    @property
+    def kv_dim(self) -> int:
+        return self.n_kv_heads * self.head_dim
+
+    @property
+    def attention_group(self) -> int:
+        return self.n_heads // self.n_kv_heads
+
+    def estimated_parameters(self) -> dict[str, int]:
+        emb = self.vocab_size * self.d_model
+        per_layer = (self.d_model * self.d_model + 2 * self.kv_dim * self.d_model
+                     + self.d_model * self.d_model + 3 * self.d_model * self.ffn_hidden
+                     + 2 * self.d_model)
+        total = emb + per_layer * self.n_layers + self.d_model
+        return {"embeddings": emb, "per_layer": per_layer, "total_tied": total,
+                "total_untied": total + emb}
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "PickMemeConfig":
+        known = set(cls.__dataclass_fields__)
+        return cls(**{key: value for key, value in data.items() if key in known})
+
+    def with_overrides(self, **overrides) -> "PickMemeConfig":
+        return replace(self, **overrides)
+
+
+ARCH_1B = PickMemeConfig()
+ARCH_SMOKE = PickMemeConfig(vocab_size=4096, d_model=256, n_layers=4, n_heads=4, n_kv_heads=2,
+                            ffn_hidden=704, max_seq_len=512)
+PRESETS = {"1b": ARCH_1B, "smoke": ARCH_SMOKE}
+
+
+def preset(name: str) -> PickMemeConfig:
+    if name not in PRESETS:
+        raise KeyError(f"unknown preset {name!r}; known: {sorted(PRESETS)}")
+    return PRESETS[name]
+
+
+class RMSNorm(nn.Module):
+    def __init__(self, dim: int, eps: float = 1e-5) -> None:
+        super().__init__()
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(dim))
+
+    def forward(self, hidden: torch.Tensor) -> torch.Tensor:
+        variance = hidden.to(torch.float32).pow(2).mean(dim=-1, keepdim=True)
+        normed = hidden * torch.rsqrt(variance + self.eps).to(hidden.dtype)
+        return normed * self.weight
+
+
+class RotaryCache:
+    def __init__(self, head_dim: int, max_seq_len: int, theta: float) -> None:
+        if head_dim % 2:
+            raise ValueError("head_dim must be even for rotary embeddings")
+        inv_freq = 1.0 / (theta ** (torch.arange(0, head_dim, 2).float() / head_dim))
+        angles = torch.outer(torch.arange(max_seq_len).float(), inv_freq)
+        self.cos = angles.cos()
+        self.sin = angles.sin()
+
+    def to(self, device, dtype):
+        return self.cos.to(device=device, dtype=dtype), self.sin.to(device=device, dtype=dtype)
+
+
+def rotate_positions(tensor: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.Tensor:
+    even, odd = tensor[..., ::2], tensor[..., 1::2]
+    pairs = torch.stack((even * cos - odd * sin, even * sin + odd * cos), dim=-1)
+    return pairs.flatten(-2)
+
+
+def causal_mask(seq_len: int, device, dtype) -> torch.Tensor:
+    blocked = torch.full((seq_len, seq_len), torch.finfo(dtype).min, device=device, dtype=dtype)
+    return torch.triu(blocked, diagonal=1).view(1, 1, seq_len, seq_len)
+
+
+class Attention(nn.Module):
+    """Grouped-query attention, rotary positions, single causal mask."""
+
+    def __init__(self, cfg: PickMemeConfig) -> None:
+        super().__init__()
+        self.n_heads = cfg.n_heads
+        self.n_kv_heads = cfg.n_kv_heads
+        self.group = cfg.attention_group
+        self.head_dim = cfg.head_dim
+        self.q_proj = nn.Linear(cfg.d_model, cfg.n_heads * cfg.head_dim, bias=False)
+        self.k_proj = nn.Linear(cfg.d_model, cfg.kv_dim, bias=False)
+        self.v_proj = nn.Linear(cfg.d_model, cfg.kv_dim, bias=False)
+        self.o_proj = nn.Linear(cfg.n_heads * cfg.head_dim, cfg.d_model, bias=False)
+
+    def forward(self, hidden, cos, sin, mask):
+        batch, seq, _ = hidden.shape
+        query = self.q_proj(hidden).view(batch, seq, self.n_heads, self.head_dim).transpose(1, 2)
+        key = self.k_proj(hidden).view(batch, seq, self.n_kv_heads, self.head_dim).transpose(1, 2)
+        value = self.v_proj(hidden).view(batch, seq, self.n_kv_heads, self.head_dim).transpose(1, 2)
+        query = rotate_positions(query, cos, sin)
+        key = rotate_positions(key, cos, sin)
+        if self.n_kv_heads != self.n_heads:
+            key = key.repeat_interleave(self.group, dim=1)
+            value = value.repeat_interleave(self.group, dim=1)
+        scores = (query @ key.transpose(-2, -1)) / math.sqrt(self.head_dim) + mask
+        weights = scores.softmax(dim=-1, dtype=torch.float32).to(query.dtype)
+        merged = (weights @ value).transpose(1, 2).reshape(batch, seq, self.n_heads * self.head_dim)
+        return self.o_proj(merged)
+
+
+class SwiGLU(nn.Module):
+    def __init__(self, cfg: PickMemeConfig) -> None:
+        super().__init__()
+        self.gate_proj = nn.Linear(cfg.d_model, cfg.ffn_hidden, bias=False)
+        self.up_proj = nn.Linear(cfg.d_model, cfg.ffn_hidden, bias=False)
+        self.down_proj = nn.Linear(cfg.ffn_hidden, cfg.d_model, bias=False)
+
+    def forward(self, hidden):
+        return self.down_proj(F.silu(self.gate_proj(hidden)) * self.up_proj(hidden))
+
+
+class Block(nn.Module):
+    def __init__(self, cfg: PickMemeConfig) -> None:
+        super().__init__()
+        self.attn_norm = RMSNorm(cfg.d_model, cfg.rms_eps)
+        self.attn = Attention(cfg)
+        self.ffn_norm = RMSNorm(cfg.d_model, cfg.rms_eps)
+        self.ffn = SwiGLU(cfg)
+
+    def forward(self, hidden, cos, sin, mask):
+        hidden = hidden + self.attn(self.attn_norm(hidden), cos, sin, mask)
+        return hidden + self.ffn(self.ffn_norm(hidden))
+
+
+class PickMemeLM(nn.Module):
+    def __init__(self, cfg: PickMemeConfig) -> None:
+        super().__init__()
+        self.cfg = cfg
+        self.embed_tokens = nn.Embedding(cfg.vocab_size, cfg.d_model)
+        self.blocks = nn.ModuleList(Block(cfg) for _ in range(cfg.n_layers))
+        self.norm = RMSNorm(cfg.d_model, cfg.rms_eps)
+        self.lm_head = None if cfg.tie_embeddings else nn.Linear(cfg.d_model, cfg.vocab_size,
+                                                                bias=False)
+        self.rotary = RotaryCache(cfg.head_dim, cfg.max_seq_len, cfg.rope_theta)
+        self.apply(self.init_weights)
+        self.scale_residual_projections()
+
+    def init_weights(self, module: nn.Module) -> None:
+        if isinstance(module, (nn.Linear, nn.Embedding)):
+            nn.init.normal_(module.weight, mean=0.0, std=self.cfg.init_std)
+            if isinstance(module, nn.Linear) and module.bias is not None:
+                nn.init.zeros_(module.bias)
+
+    def scale_residual_projections(self) -> None:
+        scale = (2 * self.cfg.n_layers) ** -0.5
+        with torch.no_grad():
+            for block in self.blocks:
+                block.attn.o_proj.weight.mul_(scale)
+                block.ffn.down_proj.weight.mul_(scale)
+
+    def forward(self, input_ids, labels=None, attention_mask=None):
+        if input_ids.dim() != 2:
+            raise ValueError("input_ids must be (batch, seq)")
+        batch, seq = input_ids.shape
+        if seq > self.cfg.max_seq_len:
+            raise ValueError(f"sequence {seq} exceeds max_seq_len {self.cfg.max_seq_len}")
+        hidden = self.embed_tokens(input_ids)
+        cos, sin = self.rotary.to(hidden.device, hidden.dtype)
+        cos, sin = cos[:seq], sin[:seq]
+        mask = causal_mask(seq, hidden.device, hidden.dtype)
+        if attention_mask is not None:
+            blocked = (1 - attention_mask.to(hidden.dtype))[:, None, None, :seq]
+            mask = mask + blocked * torch.finfo(hidden.dtype).min
+        for block in self.blocks:
+            hidden = block(hidden, cos, sin, mask)
+        hidden = self.norm(hidden)
+        if self.lm_head is None:
+            logits = hidden @ self.embed_tokens.weight.transpose(0, 1)
+        else:
+            logits = self.lm_head(hidden)
+        loss = None
+        if labels is not None:
+            loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)).float(),
+                                   labels.reshape(-1), ignore_index=-100)
+        return logits, loss
+
+    def num_parameters(self) -> int:
+        return sum(p.numel() for p in self.parameters())
+
+    def save_checkpoint(self) -> dict:
+        return {"config": self.cfg.to_dict(), "model": self.state_dict()}
+
+    @classmethod
+    def from_checkpoint(cls, payload: dict) -> "PickMemeLM":
+        model = cls(PickMemeConfig.from_dict(payload["config"]))
+        model.load_state_dict(payload["model"], strict=True)
+        return model
+
+    @torch.no_grad()
+    def generate(self, input_ids, max_new_tokens: int = 32, temperature: float = 0.0,
+                 top_k: int = 0, eos_token_id: int | None = None):
+        generated = input_ids
+        for _ in range(max_new_tokens):
+            logits, _ = self(generated[:, -self.cfg.max_seq_len:])
+            last = logits[:, -1, :].float()
+            if temperature <= 0:
+                choice = last.argmax(dim=-1, keepdim=True)
+            else:
+                scaled = last / temperature
+                if top_k > 0:
+                    values, indices = torch.topk(scaled, min(top_k, scaled.size(-1)), dim=-1)
+                    picked = torch.multinomial(values.softmax(dim=-1), num_samples=1)
+                    choice = indices.gather(-1, picked)
+                else:
+                    choice = torch.multinomial(scaled.softmax(dim=-1), num_samples=1)
+            generated = torch.cat((generated, choice), dim=1)
+            if eos_token_id is not None and bool((choice == eos_token_id).all()):
+                break
+        return generated
+
+
+def count_parameters(model: nn.Module) -> int:
+    return sum(p.numel() for p in model.parameters())
+
+
+def verify_parameters(model: nn.Module, cfg: PickMemeConfig) -> dict:
+    counted = count_parameters(model)
+    expected = cfg.estimated_parameters()
+    target = expected["total_tied"] if cfg.tie_embeddings else expected["total_untied"]
+    per_block = sum(p.numel() for p in model.blocks[0].parameters()) if len(model.blocks) else 0
+    return {"counted": counted, "formula": target, "difference": counted - target,
+            "matches": counted == target, "billion": round(counted / 1e9, 4),
+            "one_block": per_block, "embeddings": model.embed_tokens.weight.numel()}
+
+
+"""Byte-level BPE tokenizer: 256 byte symbols, 8 specials, merges learned from our corpus."""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+SPECIALS = {"<pad>": 0, "<bos>": 1, "<eos>": 2, "<unk>": 3,
+            "<|system|>": 4, "<|user|>": 5, "<|assistant|>": 6, "<|end|>": 7}
+PAD_ID, BOS_ID, EOS_ID, UNK_ID = 0, 1, 2, 3
+SPLIT = re.compile(r"\s+|[\w]+|[^\s\w]", re.UNICODE)
+
+
+def _byte_to_char() -> dict[int, str]:
+    printable = (list(range(ord("!"), ord("~") + 1)) + list(range(ord("¡"), ord("¬") + 1))
+                 + list(range(ord("®"), ord("ÿ") + 1)))
+    mapping = {value: value for value in printable}
+    counter = 0
+    for value in range(256):
+        if value not in mapping:
+            mapping[value] = 256 + counter
+            counter += 1
+    return {value: chr(symbol) for value, symbol in mapping.items()}
+
+
+BYTE_TO_CHAR = _byte_to_char()
+CHAR_TO_BYTE = {char: value for value, char in BYTE_TO_CHAR.items()}
+
+
+class ByteBPETokenizer:
+    def __init__(self, merges: list[tuple[str, str]] | None = None,
+                 specials: dict[str, int] | None = None) -> None:
+        self.merges = list(merges or [])
+        self.specials = dict(specials or SPECIALS)
+        self._rebuild()
+
+    def _rebuild(self) -> None:
+        self.ranks: dict[tuple[str, str], int] = {}
+        self.vocab: dict[str, int] = {}
+        next_id = max(self.specials.values()) + 1
+        for text in BYTE_TO_CHAR.values():
+            self.vocab[text] = next_id
+            next_id += 1
+        for index, (left, right) in enumerate(self.merges):
+            self.ranks[(left, right)] = index
+            self.vocab[left + right] = next_id
+            next_id += 1
+        self.id_to_vocab = {value: key for key, value in self.vocab.items()}
+
+    @property
+    def vocab_size(self) -> int:
+        return len(self.vocab) + len(self.specials)
+
+    @classmethod
+    def train(cls, texts: list[str], vocab_size: int = 65536, min_frequency: int = 2,
+              verbose: bool = False) -> "ByteBPETokenizer":
+        if vocab_size <= len(SPECIALS) + 256:
+            raise ValueError("vocab_size must leave room for specials and byte symbols")
+        counts: Counter[str] = Counter()
+        for text in texts:
+            counts.update(SPLIT.findall(text))
+        words: dict[tuple[str, ...], int] = {}
+        for word, count in counts.items():
+            key = tuple(BYTE_TO_CHAR[value] for value in word.encode("utf-8"))
+            words[key] = words.get(key, 0) + count
+        merges: list[tuple[str, str]] = []
+        target = vocab_size - len(SPECIALS) - 256
+        while len(merges) < target:
+            pairs: Counter[tuple[str, str]] = Counter()
+            for symbols, weight in words.items():
+                for left, right in zip(symbols, symbols[1:]):
+                    pairs[(left, right)] += weight
+            if not pairs:
+                break
+            pair, frequency = pairs.most_common(1)[0]
+            if frequency < min_frequency:
+                break
+            merges.append(pair)
+            merged = pair[0] + pair[1]
+            rebuilt: dict[tuple[str, ...], int] = {}
+            for symbols, weight in words.items():
+                out: list[str] = []
+                index = 0
+                while index < len(symbols):
+                    if (index < len(symbols) - 1 and symbols[index] == pair[0]
+                            and symbols[index + 1] == pair[1]):
+                        out.append(merged)
+                        index += 2
+                    else:
+                        out.append(symbols[index])
+                        index += 1
+                key = tuple(out)
+                rebuilt[key] = rebuilt.get(key, 0) + weight
+            words = rebuilt
+            if verbose and len(merges) % 200 == 0:
+                print(f"merges {len(merges)}/{target} pair {pair} freq {frequency}", flush=True)
+        return cls(merges)
+
+    def _merge_word(self, word: str) -> list[int]:
+        symbols = [BYTE_TO_CHAR[value] for value in word.encode("utf-8")]
+        while len(symbols) > 1:
+            best_rank, best_index = None, -1
+            for index in range(len(symbols) - 1):
+                rank = self.ranks.get((symbols[index], symbols[index + 1]))
+                if rank is not None and (best_rank is None or rank < best_rank):
+                    best_rank, best_index = rank, index
+            if best_rank is None:
+                break
+            symbols[best_index:best_index + 2] = [symbols[best_index] + symbols[best_index + 1]]
+        return [self.vocab.get(symbol, UNK_ID) for symbol in symbols]
+
+    def encode(self, text: str, add_special_tokens: bool = False) -> list[int]:
+        ids: list[int] = []
+        pattern = "|".join(re.escape(token) for token in self.specials)
+        for piece in re.split(f"({pattern})", text):
+            if piece in self.specials:
+                ids.append(self.specials[piece])
+                continue
+            for word in SPLIT.findall(piece):
+                ids.extend(self._merge_word(word))
+        return [BOS_ID] + ids if add_special_tokens else ids
+
+    def decode(self, ids: list[int], skip_special_tokens: bool = True) -> str:
+        id_to_special = {value: key for key, value in self.specials.items()}
+        chunks: list[str] = []
+        for token_id in ids:
+            if token_id in id_to_special:
+                if not skip_special_tokens:
+                    chunks.append(id_to_special[token_id])
+                continue
+            chunk = self.id_to_vocab.get(token_id)
+            if chunk is not None:
+                chunks.append(chunk)
+        raw = bytes(CHAR_TO_BYTE[char] for char in "".join(chunks) if char in CHAR_TO_BYTE)
+        return raw.decode("utf-8", errors="replace")
+
+    def save(self, path: str | Path) -> None:
+        payload = {"format": "pickmeme-bpe-v1", "specials": self.specials,
+                   "merges": [[left, right] for left, right in self.merges]}
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        Path(path).write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    @classmethod
+    def load(cls, path: str | Path) -> "ByteBPETokenizer":
+        payload = json.loads(Path(path).read_text(encoding="utf-8"))
+        if payload.get("format") != "pickmeme-bpe-v1":
+            raise ValueError("not a PickMeme tokenizer file")
+        return cls([(left, right) for left, right in payload["merges"]], payload.get("specials"))
+
+
+"""Training: AMP, grad accumulation, warmup+cosine, atomic checkpoints, resume."""
+from __future__ import annotations
+
+import json
+import math
+import os
+import random
+import time
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+import torch
+
+from .data import PackedSFT, batches
+
+
+@dataclass
+class TrainingConfig:
+    batch_size: int = 1
+    grad_accum: int = 8
+    max_seq_len: int = 512
+    max_steps: int = 100
+    eval_every: int = 25
+    save_every: int = 25
+    learning_rate: float = 3e-4
+    min_lr_ratio: float = 0.1
+    warmup_ratio: float = 0.02
+    weight_decay: float = 0.1
+    max_grad_norm: float = 1.0
+    amp: str = "auto"
+    seed: int = 0
+    patience: int = 3
+    out_dir: str = "runs/smoke"
+
+
+def lr_at(step: int, total: int, peak: float, warmup: int, min_ratio: float) -> float:
+    if step < warmup:
+        return peak * (step + 1) / max(1, warmup)
+    progress = (step - warmup) / max(1, total - warmup)
+    cosine = 0.5 * (1.0 + math.cos(math.pi * min(1.0, progress)))
+    return peak * (min_ratio + (1.0 - min_ratio) * cosine)
+
+
+def peak_ram_gb() -> float | None:
+    """Peak resident memory of this process, read from the OS that is running."""
+    try:
+        import psutil
+        import os
+        return round(psutil.Process(os.getpid()).memory_info().rss / 1e9, 2)
+    except Exception:
+        pass
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class Counters(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("faults", wintypes.DWORD),
+                        ("peak_working_set", ctypes.c_size_t), ("working_set", ctypes.c_size_t),
+                        ("quota_peak_paged", ctypes.c_size_t), ("quota_paged", ctypes.c_size_t),
+                        ("quota_peak_nonpaged", ctypes.c_size_t),
+                        ("quota_nonpaged", ctypes.c_size_t), ("pagefile", ctypes.c_size_t),
+                        ("peak_pagefile", ctypes.c_size_t)]
+
+        counters = Counters()
+        counters.cb = ctypes.sizeof(counters)
+        kernel32 = ctypes.windll.kernel32
+        psapi = ctypes.windll.psapi
+        psapi.GetProcessMemoryInfo(kernel32.GetCurrentProcess(), ctypes.byref(counters),
+                                    counters.cb)
+        return round(counters.peak_working_set / 1e9, 2)
+    except Exception:
+        return None
+
+
+def memory_estimate(parameters: int) -> dict:
+    weights = parameters * 4
+    gradients = parameters * 4
+    moments = parameters * 8
+    activations = 512 * 1024 * 1024
+    total = weights + gradients + moments + activations
+    return {"parameters": parameters, "weights_gb": round(weights / 1e9, 2),
+            "gradients_gb": round(gradients / 1e9, 2), "adam_gb": round(moments / 1e9, 2),
+            "activations_gb": round(activations / 1e9, 2), "total_gb": round(total / 1e9, 2)}
+
+
+def rng_state() -> dict:
+    state = {"python": random.getstate(), "torch": torch.get_rng_state()}
+    if torch.cuda.is_available():
+        state["cuda"] = torch.cuda.get_rng_state_all()
+    return state
+
+
+def restore_rng(state: dict) -> None:
+    random.setstate(state["python"])
+    torch.set_rng_state(state["torch"])
+    if "cuda" in state and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(state["cuda"])
+
+
+def save_checkpoint(path: str | Path, model, optimizer, step: int, tokens_seen: int,
+                    metrics: dict, extra: dict | None = None) -> dict:
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temporary = target.with_suffix(target.suffix + ".tmp")
+    payload = {"format": "pickmeme-checkpoint-v1", "config": model.cfg.to_dict(),
+               "model": model.state_dict(),
+               "optimizer": optimizer.state_dict() if optimizer else None,
+               "step": step, "tokens_seen": tokens_seen, "metrics": metrics,
+               "rng": rng_state(), "extra": extra or {},
+               "when": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    with open(temporary, "wb") as handle:
+        torch.save(payload, handle)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(temporary, target)
+    return {"path": str(target), "megabytes": round(target.stat().st_size / 1048576, 1)}
+
+
+def load_checkpoint(path: str | Path) -> dict:
+    payload = torch.load(Path(path), map_location="cpu", weights_only=False)
+    if payload.get("format") != "pickmeme-checkpoint-v1":
+        raise ValueError("not a PickMeme checkpoint")
+    return payload
+
+
+class Trainer:
+    def __init__(self, model, train: PackedSFT, dev: PackedSFT | None,
+                 config: TrainingConfig, device: str = "cpu") -> None:
+        self.model = model
+        self.train = train
+        self.dev = dev
+        self.cfg = config
+        self.device = torch.device(device)
+        self.model.to(self.device)
+        self.optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],
+                                         lr=config.learning_rate, betas=(0.9, 0.95),
+                                         eps=1e-8, weight_decay=config.weight_decay)
+        self.step_number = 0
+        self.tokens_seen = 0
+        self.epoch = 0
+        self.best_dev = float("inf")
+        self.history: list[dict] = []
+        self.out_dir = Path(config.out_dir)
+        self.out_dir.mkdir(parents=True, exist_ok=True)
+        self.amp_kind = config.amp if config.amp != "auto" else (
+            "bf16" if self.device.type in ("cpu", "cuda") else "off")
+
+    def describe(self) -> dict:
+        parameters = sum(p.numel() for p in self.model.parameters())
+        return {"parameters": parameters, "memory": memory_estimate(parameters),
+                "device": str(self.device), "amp": self.amp_kind,
+                "train_samples": len(self.train),
+                "dev_samples": len(self.dev) if self.dev else 0}
+
+    def log(self, record: dict) -> None:
+        record = {"when": time.strftime("%H:%M:%S"), **record}
+        self.history.append(record)
+        with (self.out_dir / "metrics.jsonl").open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        print(json.dumps(record, ensure_ascii=False), flush=True)
+
+    def train_step(self, batch: dict[str, torch.Tensor]) -> float:
+        batch = {key: value.to(self.device) for key, value in batch.items()}
+        if self.amp_kind != "off":
+            dtype = torch.bfloat16 if self.amp_kind == "bf16" else torch.float16
+            with torch.autocast(device_type=self.device.type, dtype=dtype):
+                _, loss = self.model(batch["input_ids"], batch["labels"], batch["attention_mask"])
+            loss = loss.float()
+        else:
+            _, loss = self.model(batch["input_ids"], batch["labels"], batch["attention_mask"])
+        if loss is None or not torch.isfinite(loss):
+            raise RuntimeError(f"loss is not finite at step {self.step_number}")
+        return float(loss.detach())
+
+    @torch.no_grad()
+    def evaluate(self) -> dict:
+        if not self.dev or len(self.dev) == 0:
+            return {"dev_loss": None, "dev_batches": 0}
+        self.model.eval()
+        total, count = 0.0, 0
+        for batch in batches(self.dev, self.cfg.batch_size, shuffle=False):
+            batch = {key: value.to(self.device) for key, value in batch.items()}
+            _, loss = self.model(batch["input_ids"], batch["labels"], batch["attention_mask"])
+            total += float(loss)
+            count += 1
+        self.model.train()
+        return {"dev_loss": round(total / max(1, count), 4), "dev_batches": count}
+
+    def save(self, filename: str, record: dict) -> dict:
+        saved = save_checkpoint(self.out_dir / filename, self.model, self.optimizer, self.step_number,
+                               self.tokens_seen, record,
+                               extra={"epoch": self.epoch, "best_dev": self.best_dev})
+        self.log({"event": "checkpoint", "name": filename, **saved})
+        return saved
+
+    def resume(self, path: str | Path) -> dict:
+        payload = load_checkpoint(path)
+        self.model.load_state_dict(payload["model"], strict=True)
+        if payload.get("optimizer"):
+            self.optimizer.load_state_dict(payload["optimizer"])
+        self.step_number = int(payload.get("step") or 0)
+        self.tokens_seen = int(payload.get("tokens_seen") or 0)
+        self.epoch = int((payload.get("extra") or {}).get("epoch") or 0)
+        self.best_dev = float((payload.get("extra") or {}).get("best_dev") or float("inf"))
+        restore_rng(payload["rng"])
+        self.log({"event": "resume", "step": self.step_number,
+                  "tokens_seen": self.tokens_seen})
+        return {"step": self.step_number, "tokens_seen": self.tokens_seen}
+
+    def run(self) -> dict:
+        started = time.perf_counter()
+        peak_rss = 0.0
+        stalls = 0
+        self.model.train()
+        iterator = self.epoch_batches()
+        while self.step_number < self.cfg.max_steps:
+            self.optimizer.zero_grad(set_to_none=True)
+            step_losses: list[float] = []
+            tokens_in_step = 0
+            for _ in range(self.cfg.grad_accum):
+                try:
+                    batch = next(iterator)
+                except StopIteration:
+                    iterator = self.epoch_batches()
+                    batch = next(iterator)
+                loss = self.train_step(batch)
+                (loss / self.cfg.grad_accum).backward()
+                step_losses.append(loss)
+                tokens_in_step += int(batch["attention_mask"].sum())
+            grad_norm = torch.nn.utils.clip_grad_norm_(
+                [p for p in self.model.parameters() if p.grad is not None],
+                self.cfg.max_grad_norm)
+            warmup = max(1, int(self.cfg.max_steps * self.cfg.warmup_ratio))
+            lr = lr_at(self.step_number, self.cfg.max_steps, self.cfg.learning_rate,
+                       warmup, self.cfg.min_lr_ratio)
+            for group in self.optimizer.param_groups:
+                group["lr"] = lr
+            self.optimizer.step()
+            self.step_number += 1
+            self.tokens_seen += tokens_in_step
+            measured_ram = peak_ram_gb()
+            peak_rss = max(peak_rss, measured_ram or peak_rss)
+            elapsed = time.perf_counter() - started
+            record = {"step": self.step_number, "epoch": self.epoch,
+                      "loss": round(sum(step_losses) / len(step_losses), 4),
+                      "grad_norm": round(float(grad_norm), 4), "lr": round(lr, 8),
+                      "tokens": tokens_in_step, "tokens_seen": self.tokens_seen,
+                      "tokens_per_s": round(self.tokens_seen / max(elapsed, 1e-6), 1),
+                      "peak_ram_gb": round(peak_rss, 2)}
+            if self.step_number % self.cfg.eval_every == 0:
+                evaluation = self.evaluate()
+                record.update(evaluation)
+                dev_loss = evaluation.get("dev_loss")
+                if dev_loss is not None:
+                    if dev_loss < self.best_dev - 1e-4:
+                        self.best_dev = dev_loss
+                        stalls = 0
+                        self.save("best.pt", record)
+                    else:
+                        stalls += 1
+            self.log(record)
+            if self.step_number % self.cfg.save_every == 0 or self.step_number == self.cfg.max_steps:
+                self.save("last.pt", record)
+            if stalls >= self.cfg.patience:
+                self.log({"event": "early_stop", "step": self.step_number,
+                          "best_dev": self.best_dev})
+                break
+        self.save("last.pt", {"event": "end", "step": self.step_number})
+        return {"steps": self.step_number, "tokens_seen": self.tokens_seen,
+                "best_dev": self.best_dev, "seconds": round(time.perf_counter() - started, 1),
+                "history": self.history}
+
+    def epoch_batches(self):
+        self.epoch += 1
+        yield from batches(self.train, self.cfg.batch_size, shuffle=True,
+                           seed=self.cfg.seed + self.epoch)
+
+
+"""Everything this build can prove, one command per proof.
+
+  --params     build the 1B shape on meta and count from the real tensors
+  --memory     how much RAM one step of the 1B shape needs
+  --tokenizer  train the tokenizer from this repo's corpus and round-trip it
+  --smoke      init, forward, backward, one step, checkpoint, resume, generate
+  --train      continue training (resumable), writing metrics.jsonl
+  --eval       score a suite and write measured vs target
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+import torch  # noqa: E402
+
+from pickmeme import (ARCH_SMOKE, TARGETS, ByteBPETokenizer, PackedSFT, PickMemeConfig,
+                       PickMemeLM, Trainer, TrainingConfig, count_parameters, generate_text,
+                       memory_estimate, preset, read_records, run_suite, save_checkpoint,
+                       split_records, statistics, verify_parameters)  # noqa: E402
+
+ARTIFACTS = REPO / "artifacts"
+SEED = REPO / "data" / "seed"
+ROUNDTRIP = ["Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.",
+             "Write a function that reverses a list without using slicing.",
+             "def add(a: int, b: int) -> int:\n    return a + b\n",
+             "{\"tool\": \"read_file\", \"args\": {\"path\": \"main.py\"}}"]
+
+
+def write(name: str, payload: dict) -> None:
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    (ARTIFACTS / name).write_text(json.dumps(payload, indent=2, ensure_ascii=False),
+                                  encoding="utf-8")
+    print(json.dumps(payload, indent=2, ensure_ascii=False)[:5000])
+
+
+def cmd_params() -> int:
+    started = preset("1b")
+    with torch.device("meta"):
+        model = PickMemeLM(started)
+    check = verify_parameters(model, started)
+    payload = {"preset": "1b", "config": started.to_dict(), "counted": check["counted"],
+               "billion": check["billion"], "formula": check["formula"],
+               "difference": check["difference"], "matches": check["matches"],
+               "one_block": check["one_block"], "embeddings": check["embeddings"],
+               "memory_one_step": memory_estimate(check["counted"])}
+    write("param_report.json", payload)
+    if not check["matches"]:
+        print("architecture and closed form disagree", file=sys.stderr)
+        return 1
+    if not (0.95e9 <= check["counted"] <= 1.10e9):
+        print("parameter count is not near one billion", file=sys.stderr)
+        return 1
+    return 0
+
+
+def cmd_memory() -> int:
+    estimate = memory_estimate(preset("1b").estimated_parameters()["total_tied"])
+    try:
+        import psutil
+        have = round(psutil.virtual_memory().available / 1e9, 2)
+    except Exception:
+        have = None
+    payload = {"needed": estimate, "available_ram_gb": have,
+               "fits": have is not None and estimate["total_gb"] <= have,
+               "note": "weights + gradients + Adam + activations, fp32"}
+    write("memory_report.json", payload)
+    return 0 if payload["fits"] else 2
+
+
+def seed_corpus() -> Path:
+    SEED.mkdir(parents=True, exist_ok=True)
+    target = SEED / "tokenizer_seed.txt"
+    pieces: list[str] = []
+    for pattern in ("README.md", "docs/*.md", "pickmeme/*.py", "scripts/*.py"):
+        for path in sorted(REPO.glob(pattern)):
+            pieces.append(path.read_text(encoding="utf-8", errors="replace"))
+    pieces.extend(ROUNDTRIP * 20)
+    records = read_records(SEED / "sft_sample.jsonl") if (SEED / "sft_sample.jsonl").exists() else []
+    pieces.extend(json.dumps(record, ensure_ascii=False) for record in records)
+    target.write_text("\n\n".join(pieces), encoding="utf-8")
+    return target
+
+
+def cmd_tokenizer(vocab_size: int, min_frequency: int) -> int:
+    corpus = seed_corpus().read_text(encoding="utf-8", errors="replace")
+    tokenizer = ByteBPETokenizer.train([corpus], vocab_size=vocab_size,
+                                       min_frequency=min_frequency, verbose=True)
+    path = REPO / "tokenizer" / "pickmeme-bpe.json"
+    tokenizer.save(path)
+    checks = [{"sample": sample[:50], "tokens": len(tokenizer.encode(sample)),
+               "roundtrip": tokenizer.decode(tokenizer.encode(sample)) == sample}
+              for sample in ROUNDTRIP]
+    payload = {"corpus_chars": len(corpus), "requested_vocab_size": vocab_size,
+               "reached_vocab_size": tokenizer.vocab_size, "merges": len(tokenizer.merges),
+               "target_reached": tokenizer.vocab_size >= vocab_size,
+               "roundtrip": checks, "path": str(path.relative_to(REPO)),
+               "note": "the vocabulary stops where the corpus stops supporting merges"}
+    write("tokenizer_report.json", payload)
+    return 0 if all(check["roundtrip"] for check in checks) else 1
+
+
+def cmd_smoke(steps: int, vocab_size: int, seq_len: int) -> int:
+    tokenizer_path = REPO / "tokenizer" / "pickmeme-bpe.json"
+    if not tokenizer_path.exists():
+        if cmd_tokenizer(2048, 2) != 0:
+            return 1
+    tokenizer = ByteBPETokenizer.load(tokenizer_path)
+    cfg = ARCH_SMOKE.with_overrides(vocab_size=max(4096, tokenizer.vocab_size),
+                                    max_seq_len=seq_len)
+    torch.manual_seed(0)
+    model = PickMemeLM(cfg)
+
+    sft = SEED / "sft_sample.jsonl"
+    split_path = ARTIFACTS / "smoke_train.jsonl"
+    dev_path = ARTIFACTS / "smoke_dev.jsonl"
+    train_rows, dev_rows = split_records(sft, dev_share=0.3, seed=0)
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    split_path.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in train_rows) + "\n",
+                          encoding="utf-8")
+    dev_path.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in dev_rows) + "\n",
+                        encoding="utf-8")
+    train = PackedSFT(split_path, tokenizer, seq_len)
+    dev = PackedSFT(dev_path, tokenizer, seq_len)
+    if len(train) == 0:
+        print("no packed training sample; check the tokenizer and the seed jsonl", file=sys.stderr)
+        return 1
+
+    model.train()
+    batch = next(iter(train_batches(train)))
+    logits, loss = model(batch["input_ids"], batch["labels"], batch["attention_mask"])
+    loss.backward()
+    grads = [p.grad for p in model.parameters() if p.grad is not None]
+    manual = {"loss": round(float(loss), 4), "loss_finite": bool(torch.isfinite(loss)),
+              "logits_shape": list(logits.shape), "grad_tensors": len(grads),
+              "grads_finite": all(bool(torch.isfinite(g).all()) for g in grads),
+              "grad_norm_max": round(max(float(g.norm()) for g in grads), 4) if grads else 0.0}
+    model.zero_grad(set_to_none=True)
+    del logits, loss, grads
+
+    config = TrainingConfig(batch_size=1, grad_accum=2, max_seq_len=seq_len, max_steps=steps,
+                             eval_every=steps, save_every=steps, learning_rate=3e-4,
+                             out_dir=str(ARTIFACTS / "smoke_run"))
+    trainer = Trainer(model, train, dev, config)
+    run = trainer.run()
+    last = ARTIFACTS / "smoke_run" / "last.pt"
+    saved = save_checkpoint(ARTIFACTS / "smoke_run" / "resume_copy.pt", model, trainer.optimizer,
+                            trainer.step_number, trainer.tokens_seen, {"copy": True})
+
+    from pickmeme.train import load_checkpoint
+    payload = load_checkpoint(last)
+    resumed_model = PickMemeLM(PickMemeConfig.from_dict(payload["config"]))
+    resumed = Trainer(resumed_model, train, dev,
+                      TrainingConfig(batch_size=1, grad_accum=2, max_seq_len=seq_len,
+                                     max_steps=run["steps"] + 1, eval_every=1, save_every=1,
+                                     learning_rate=3e-4,
+                                     out_dir=str(ARTIFACTS / "smoke_resume")))
+    restored = resumed.resume(last)
+    more = resumed.run()
+
+    sample = generate_text(model, tokenizer, "Viết hàm cộng hai số nguyên", max_new_tokens=8)
+    payload = {"model_parameters": count_parameters(model),
+               "tokenizer": {"vocab_size": tokenizer.vocab_size,
+                              "merges": len(tokenizer.merges)},
+               "data": {"train": statistics(train), "dev": statistics(dev)},
+               "manual": manual, "training": {"steps": run["steps"],
+                                              "tokens_seen": run["tokens_seen"],
+                                              "seconds": run["seconds"],
+                                              "best_dev": run["best_dev"]},
+               "checkpoint": saved, "resume": {"restored": restored,
+                                                "step_after": more["steps"]},
+               "sample_output": sample[:200],
+               "verdict": {"init_forward_backward": manual["loss_finite"] and manual["grads_finite"],
+                            "optimiser_step": run["steps"] == steps,
+                            "checkpoint_written": saved.get("megabytes", 0) > 0,
+                            "resume_worked": more["steps"] == run["steps"] + 1,
+                            "note": "machinery only: this model is randomly initialised"}}
+    write("smoke_report.json", payload)
+    ok = all(value for key, value in payload["verdict"].items() if isinstance(value, bool))
+    return 0 if ok else 1
+
+
+def train_batches(samples: PackedSFT):
+    from pickmeme.data import batches
+
+    return batches(samples, 1, shuffle=False)
+
+
+def cmd_train(steps: int, resume: str, seq_len: int, preset_name: str,
+              out_dir: str) -> int:
+    tokenizer = ByteBPETokenizer.load(REPO / "tokenizer" / "pickmeme-bpe.json")
+    cfg = preset(preset_name)
+    if preset_name == "1b":
+        needed = memory_estimate(cfg.estimated_parameters()["total_tied"])
+        print(json.dumps({"memory_needed": needed}, indent=2), flush=True)
+    cfg = cfg.with_overrides(vocab_size=max(cfg.vocab_size, tokenizer.vocab_size),
+                              max_seq_len=seq_len)
+    model = PickMemeLM(cfg)
+    train_rows, dev_rows = split_records(SEED / "sft_sample.jsonl", dev_share=0.2, seed=0)
+    paths = []
+    for name, rows in (("train", train_rows), ("dev", dev_rows)):
+        path = ARTIFACTS / f"train_{name}.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n",
+                        encoding="utf-8")
+        paths.append(path)
+    train = PackedSFT(paths[0], tokenizer, seq_len)
+    dev = PackedSFT(paths[1], tokenizer, seq_len)
+    trainer = Trainer(model, train, dev,
+                      TrainingConfig(batch_size=1, grad_accum=2, max_seq_len=seq_len,
+                                     max_steps=steps, eval_every=max(1, steps // 2),
+                                     save_every=max(1, steps // 2), out_dir=out_dir))
+    if resume:
+        print(json.dumps(trainer.resume(resume), indent=2), flush=True)
+    result = trainer.run()
+    write("train_report.json", {"steps": result["steps"], "tokens_seen": result["tokens_seen"],
+                                 "best_dev": result["best_dev"], "seconds": result["seconds"],
+                                 "out_dir": out_dir, "preset": preset_name})
+    return 0
+
+
+def cmd_eval(suite: str, max_new_tokens: int, limit: int) -> int:
+    tokenizer = ByteBPETokenizer.load(REPO / "tokenizer" / "pickmeme-bpe.json")
+    cfg = ARCH_SMOKE.with_overrides(vocab_size=max(4096, tokenizer.vocab_size),
+                                    max_seq_len=256)
+    model = PickMemeLM(cfg)
+    result = run_suite(model, tokenizer, read_suite(suite), max_new_tokens=max_new_tokens,
+                        limit=limit)
+    payload = {"suite": suite, "cases": result["cases"], "by_suite": result["by_suite"],
+               "targets": TARGETS, "parameters": count_parameters(model),
+               "note": "randomly initialised model: measured scores are chance readings, "
+                       "not capability"}
+    write("eval_report.json", payload)
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--params", action="store_true")
+    parser.add_argument("--memory", action="store_true")
+    parser.add_argument("--tokenizer", action="store_true")
+    parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--train", action="store_true")
+    parser.add_argument("--eval", action="store_true")
+    parser.add_argument("--suite", default=str(SEED / "eval_sample.jsonl"))
+    parser.add_argument("--steps", type=int, default=6)
+    parser.add_argument("--resume", default="")
+    parser.add_argument("--out-dir", default=str(ARTIFACTS / "run"))
+    parser.add_argument("--vocab-size", type=int, default=2048)
+    parser.add_argument("--min-frequency", type=int, default=2)
+    parser.add_argument("--seq-len", type=int, default=128)
+    parser.add_argument("--preset", default="smoke", choices=["1b", "smoke"])
+    parser.add_argument("--max-new-tokens", type=int, default=32)
+    parser.add_argument("--limit", type=int, default=0)
+    args = parser.parse_args()
+    if args.params:
+        return cmd_params()
+    if args.memory:
+        return cmd_memory()
+    if args.tokenizer:
+        return cmd_tokenizer(args.vocab_size, args.min_frequency)
+    if args.smoke:
+        return cmd_smoke(args.steps, args.vocab_size, args.seq_len)
+    if args.train:
+        return cmd_train(args.steps, args.resume, args.seq_len, args.preset, args.out_dir)
+    if args.eval:
+        return cmd_eval(args.suite, args.max_new_tokens, args.limit)
+    parser.print_help()
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+Viết hàm cộng hai số nguyên và kiểm tra đầu vào rỗng.
+
+Write a function that reverses a list without using slicing.
+
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+{"tool": "read_file", "args": {"path": "main.py"}}
+
+{"messages": [{"role": "system", "content": "Bạn là trợ lý lập trình của PickMeme."}, {"role": "user", "content": "Viết hàm Python cộng hai số nguyên."}, {"role": "assistant", "content": "def add(a: int, b: int) -> int:\n    return a + b\n"}]}
+
+{"messages": [{"role": "user", "content": "Why does this loop never end?\nwhile True:\n    pass"}, {"role": "assistant", "content": "It has no exit condition, so it runs until the process is stopped. Add a break with a real condition, or bound the number of iterations."}]}
+
+{"messages": [{"role": "user", "content": "Đếm số dòng trống trong một tệp văn bản."}, {"role": "assistant", "content": "def count_empty(path):\n    with open(path, encoding='utf-8') as handle:\n        return sum(1 for line in handle if not line.strip())\n"}]}
+
+{"messages": [{"role": "user", "content": "Return the two numbers in this list that add up to 9: [2, 7, 5, 4]."}, {"role": "assistant", "content": "The pairs are (2, 7) and (5, 4); return them as index tuples (0, 1) and (2, 3)."}]}
+
+{"messages": [{"role": "user", "content": "Viết hàm đảo ngược chuỗi mà không dùng slicing."}, {"role": "assistant", "content": "def reverse(text):\n    out = []\n    for char in text:\n        out.insert(0, char)\n    return ''.join(out)\n"}]}
+
+{"messages": [{"role": "user", "content": "Explain what a Gaussian process is in one sentence, then give one use case."}, {"role": "assistant", "content": "A Gaussian process is a distribution over functions where any finite set of inputs has a joint Gaussian distribution; it is used to estimate an unknown smooth function with uncertainty."}]}

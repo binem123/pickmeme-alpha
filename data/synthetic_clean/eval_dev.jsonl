@@ -1,0 +1,826 @@
+{"prompt": "Compute 33 + 3. Reply with the number only.", "answer": "36", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_1"}
+{"prompt": "Compute 38 + 18. Reply with the number only.", "answer": "56", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_3"}
+{"prompt": "Compute 16 + 19. Reply with the number only.", "answer": "35", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_4"}
+{"prompt": "Compute 4 + 38. Reply with the number only.", "answer": "42", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_18"}
+{"prompt": "Compute 40 + 29. Reply with the number only.", "answer": "69", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_30"}
+{"prompt": "Compute 31 + 36. Reply with the number only.", "answer": "67", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_35"}
+{"prompt": "Compute 18 + 26. Reply with the number only.", "answer": "44", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_37"}
+{"prompt": "Compute 8 + 17. Reply with the number only.", "answer": "25", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_40"}
+{"prompt": "Compute 3 + 35. Reply with the number only.", "answer": "38", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_42"}
+{"prompt": "Compute 39 + 27. Reply with the number only.", "answer": "66", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_48"}
+{"prompt": "Compute 11 + 12. Reply with the number only.", "answer": "23", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_50"}
+{"prompt": "Compute 23 + 12. Reply with the number only.", "answer": "35", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_55"}
+{"prompt": "Compute 25 + 40. Reply with the number only.", "answer": "65", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_72"}
+{"prompt": "Compute 39 + 14. Reply with the number only.", "answer": "53", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_76"}
+{"prompt": "Compute 15 + 20. Reply with the number only.", "answer": "35", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_77"}
+{"prompt": "Compute 37 + 6. Reply with the number only.", "answer": "43", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_79"}
+{"prompt": "Compute 35 + 30. Reply with the number only.", "answer": "65", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_90"}
+{"prompt": "Compute 22 + 22. Reply with the number only.", "answer": "44", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_93"}
+{"prompt": "Compute 34 + 37. Reply with the number only.", "answer": "71", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_94"}
+{"prompt": "Compute 15 + 14. Reply with the number only.", "answer": "29", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_95"}
+{"prompt": "Compute 19 + 37. Reply with the number only.", "answer": "56", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_97"}
+{"prompt": "Compute 18 + 6. Reply with the number only.", "answer": "24", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_103"}
+{"prompt": "Compute 26 + 25. Reply with the number only.", "answer": "51", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_105"}
+{"prompt": "Compute 35 + 22. Reply with the number only.", "answer": "57", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_109"}
+{"prompt": "Compute 17 + 5. Reply with the number only.", "answer": "22", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_110"}
+{"prompt": "Compute 30 + 13. Reply with the number only.", "answer": "43", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_114"}
+{"prompt": "Compute 13 + 8. Reply with the number only.", "answer": "21", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_116"}
+{"prompt": "Compute 2 + 29. Reply with the number only.", "answer": "31", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_120"}
+{"prompt": "Compute 27 + 1. Reply with the number only.", "answer": "28", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_127"}
+{"prompt": "Compute 21 + 23. Reply with the number only.", "answer": "44", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_131"}
+{"prompt": "Compute 7 + 22. Reply with the number only.", "answer": "29", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_136"}
+{"prompt": "Compute 7 + 10. Reply with the number only.", "answer": "17", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_137"}
+{"prompt": "Compute 25 + 11. Reply with the number only.", "answer": "36", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_149"}
+{"prompt": "Compute 1 + 6. Reply with the number only.", "answer": "7", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_155"}
+{"prompt": "Compute 31 + 39. Reply with the number only.", "answer": "70", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_174"}
+{"prompt": "Compute 32 + 39. Reply with the number only.", "answer": "71", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_176"}
+{"prompt": "Compute 25 + 5. Reply with the number only.", "answer": "30", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_177"}
+{"prompt": "Compute 1 + 26. Reply with the number only.", "answer": "27", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_179"}
+{"prompt": "Compute 3 + 16. Reply with the number only.", "answer": "19", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_181"}
+{"prompt": "Compute 15 + 3. Reply with the number only.", "answer": "18", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_186"}
+{"prompt": "Compute 27 + 17. Reply with the number only.", "answer": "44", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_188"}
+{"prompt": "Compute 33 + 21. Reply with the number only.", "answer": "54", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_195"}
+{"prompt": "Compute 25 + 1. Reply with the number only.", "answer": "26", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_197"}
+{"prompt": "Compute 5 + 2. Reply with the number only.", "answer": "7", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_198"}
+{"prompt": "Compute 33 + 36. Reply with the number only.", "answer": "69", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_200"}
+{"prompt": "Compute 40 + 40. Reply with the number only.", "answer": "80", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_201"}
+{"prompt": "Compute 39 + 35. Reply with the number only.", "answer": "74", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_202"}
+{"prompt": "Compute 5 + 4. Reply with the number only.", "answer": "9", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_203"}
+{"prompt": "Compute 35 + 40. Reply with the number only.", "answer": "75", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_204"}
+{"prompt": "Compute 2 + 12. Reply with the number only.", "answer": "14", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_208"}
+{"prompt": "Compute 33 + 30. Reply with the number only.", "answer": "63", "suite": "arithmetic", "grade": "numeric", "kind": "add", "id": "syn_add_dev_209"}
+{"prompt": "Compute 51 - 32. Reply with the number only.", "answer": "19", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_0"}
+{"prompt": "Compute 35 - 21. Reply with the number only.", "answer": "14", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_4"}
+{"prompt": "Compute 24 - 9. Reply with the number only.", "answer": "15", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_5"}
+{"prompt": "Compute 45 - 29. Reply with the number only.", "answer": "16", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_9"}
+{"prompt": "Compute 47 - 20. Reply with the number only.", "answer": "27", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_10"}
+{"prompt": "Compute 44 - 23. Reply with the number only.", "answer": "21", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_12"}
+{"prompt": "Compute 36 - 8. Reply with the number only.", "answer": "28", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_15"}
+{"prompt": "Compute 35 - 18. Reply with the number only.", "answer": "17", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_23"}
+{"prompt": "Compute 28 - 2. Reply with the number only.", "answer": "26", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_24"}
+{"prompt": "Compute 53 - 51. Reply with the number only.", "answer": "2", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_27"}
+{"prompt": "Compute 48 - 47. Reply with the number only.", "answer": "1", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_29"}
+{"prompt": "Compute 57 - 37. Reply with the number only.", "answer": "20", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_31"}
+{"prompt": "Compute 40 - 30. Reply with the number only.", "answer": "10", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_34"}
+{"prompt": "Compute 39 - 19. Reply with the number only.", "answer": "20", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_35"}
+{"prompt": "Compute 42 - 2. Reply with the number only.", "answer": "40", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_40"}
+{"prompt": "Compute 56 - 53. Reply with the number only.", "answer": "3", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_41"}
+{"prompt": "Compute 24 - 9. Reply with the number only.", "answer": "15", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_43"}
+{"prompt": "Compute 47 - 23. Reply with the number only.", "answer": "24", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_46"}
+{"prompt": "Compute 48 - 8. Reply with the number only.", "answer": "40", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_48"}
+{"prompt": "Compute 29 - 5. Reply with the number only.", "answer": "24", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_51"}
+{"prompt": "Compute 47 - 5. Reply with the number only.", "answer": "42", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_53"}
+{"prompt": "Compute 56 - 21. Reply with the number only.", "answer": "35", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_55"}
+{"prompt": "Compute 16 - 1. Reply with the number only.", "answer": "15", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_57"}
+{"prompt": "Compute 32 - 27. Reply with the number only.", "answer": "5", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_70"}
+{"prompt": "Compute 47 - 4. Reply with the number only.", "answer": "43", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_74"}
+{"prompt": "Compute 16 - 11. Reply with the number only.", "answer": "5", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_78"}
+{"prompt": "Compute 19 - 3. Reply with the number only.", "answer": "16", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_82"}
+{"prompt": "Compute 39 - 29. Reply with the number only.", "answer": "10", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_84"}
+{"prompt": "Compute 60 - 16. Reply with the number only.", "answer": "44", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_85"}
+{"prompt": "Compute 21 - 18. Reply with the number only.", "answer": "3", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_86"}
+{"prompt": "Compute 27 - 17. Reply with the number only.", "answer": "10", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_87"}
+{"prompt": "Compute 56 - 31. Reply with the number only.", "answer": "25", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_89"}
+{"prompt": "Compute 26 - 14. Reply with the number only.", "answer": "12", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_91"}
+{"prompt": "Compute 49 - 36. Reply with the number only.", "answer": "13", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_92"}
+{"prompt": "Compute 46 - 13. Reply with the number only.", "answer": "33", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_93"}
+{"prompt": "Compute 44 - 37. Reply with the number only.", "answer": "7", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_96"}
+{"prompt": "Compute 36 - 19. Reply with the number only.", "answer": "17", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_100"}
+{"prompt": "Compute 55 - 35. Reply with the number only.", "answer": "20", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_103"}
+{"prompt": "Compute 48 - 24. Reply with the number only.", "answer": "24", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_110"}
+{"prompt": "Compute 30 - 1. Reply with the number only.", "answer": "29", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_111"}
+{"prompt": "Compute 50 - 45. Reply with the number only.", "answer": "5", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_117"}
+{"prompt": "Compute 24 - 8. Reply with the number only.", "answer": "16", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_119"}
+{"prompt": "Compute 40 - 11. Reply with the number only.", "answer": "29", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_125"}
+{"prompt": "Compute 60 - 29. Reply with the number only.", "answer": "31", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_127"}
+{"prompt": "Compute 21 - 18. Reply with the number only.", "answer": "3", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_128"}
+{"prompt": "Compute 16 - 4. Reply with the number only.", "answer": "12", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_129"}
+{"prompt": "Compute 49 - 28. Reply with the number only.", "answer": "21", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_140"}
+{"prompt": "Compute 39 - 19. Reply with the number only.", "answer": "20", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_142"}
+{"prompt": "Compute 48 - 36. Reply with the number only.", "answer": "12", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_144"}
+{"prompt": "Compute 20 - 11. Reply with the number only.", "answer": "9", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_145"}
+{"prompt": "Compute 57 - 16. Reply with the number only.", "answer": "41", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_148"}
+{"prompt": "Compute 54 - 53. Reply with the number only.", "answer": "1", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_150"}
+{"prompt": "Compute 32 - 27. Reply with the number only.", "answer": "5", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_170"}
+{"prompt": "Compute 57 - 57. Reply with the number only.", "answer": "0", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_176"}
+{"prompt": "Compute 42 - 4. Reply with the number only.", "answer": "38", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_177"}
+{"prompt": "Compute 12 - 11. Reply with the number only.", "answer": "1", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_178"}
+{"prompt": "Compute 29 - 1. Reply with the number only.", "answer": "28", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_179"}
+{"prompt": "Compute 16 - 1. Reply with the number only.", "answer": "15", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_181"}
+{"prompt": "Compute 59 - 25. Reply with the number only.", "answer": "34", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_182"}
+{"prompt": "Compute 43 - 27. Reply with the number only.", "answer": "16", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_183"}
+{"prompt": "Compute 49 - 45. Reply with the number only.", "answer": "4", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_187"}
+{"prompt": "Compute 38 - 10. Reply with the number only.", "answer": "28", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_188"}
+{"prompt": "Compute 30 - 19. Reply with the number only.", "answer": "11", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_191"}
+{"prompt": "Compute 27 - 25. Reply with the number only.", "answer": "2", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_192"}
+{"prompt": "Compute 44 - 30. Reply with the number only.", "answer": "14", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_193"}
+{"prompt": "Compute 43 - 27. Reply with the number only.", "answer": "16", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_200"}
+{"prompt": "Compute 60 - 6. Reply with the number only.", "answer": "54", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_202"}
+{"prompt": "Compute 44 - 41. Reply with the number only.", "answer": "3", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_207"}
+{"prompt": "Compute 43 - 16. Reply with the number only.", "answer": "27", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_208"}
+{"prompt": "Compute 48 - 1. Reply with the number only.", "answer": "47", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_211"}
+{"prompt": "Compute 54 - 34. Reply with the number only.", "answer": "20", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_212"}
+{"prompt": "Compute 50 - 1. Reply with the number only.", "answer": "49", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_215"}
+{"prompt": "Compute 58 - 15. Reply with the number only.", "answer": "43", "suite": "arithmetic", "grade": "numeric", "kind": "sub", "id": "syn_sub_dev_217"}
+{"prompt": "Reverse the letters of bcfggf. Reply with the reversed string only.", "answer": "fggfcb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_0"}
+{"prompt": "Reverse the letters of hdchd. Reply with the reversed string only.", "answer": "dhcdh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_1"}
+{"prompt": "Reverse the letters of hceefd. Reply with the reversed string only.", "answer": "dfeech", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_2"}
+{"prompt": "Reverse the letters of bfaffed. Reply with the reversed string only.", "answer": "deffafb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_3"}
+{"prompt": "Reverse the letters of fcec. Reply with the reversed string only.", "answer": "cecf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_5"}
+{"prompt": "Reverse the letters of gedb. Reply with the reversed string only.", "answer": "bdeg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_6"}
+{"prompt": "Reverse the letters of ehfec. Reply with the reversed string only.", "answer": "cefhe", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_7"}
+{"prompt": "Reverse the letters of cgbg. Reply with the reversed string only.", "answer": "gbgc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_8"}
+{"prompt": "Reverse the letters of gehdb. Reply with the reversed string only.", "answer": "bdheg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_9"}
+{"prompt": "Reverse the letters of eacebbd. Reply with the reversed string only.", "answer": "dbbecae", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_10"}
+{"prompt": "Reverse the letters of ecfacbe. Reply with the reversed string only.", "answer": "ebcafce", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_11"}
+{"prompt": "Reverse the letters of ecdh. Reply with the reversed string only.", "answer": "hdce", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_13"}
+{"prompt": "Reverse the letters of ahedce. Reply with the reversed string only.", "answer": "ecdeha", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_14"}
+{"prompt": "Reverse the letters of ghhd. Reply with the reversed string only.", "answer": "dhhg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_15"}
+{"prompt": "Reverse the letters of hbddgc. Reply with the reversed string only.", "answer": "cgddbh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_16"}
+{"prompt": "Reverse the letters of ehffd. Reply with the reversed string only.", "answer": "dffhe", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_17"}
+{"prompt": "Reverse the letters of egacec. Reply with the reversed string only.", "answer": "cecage", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_18"}
+{"prompt": "Reverse the letters of bfeggf. Reply with the reversed string only.", "answer": "fggefb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_19"}
+{"prompt": "Reverse the letters of gbffegc. Reply with the reversed string only.", "answer": "cgeffbg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_20"}
+{"prompt": "Reverse the letters of ceeeb. Reply with the reversed string only.", "answer": "beeec", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_21"}
+{"prompt": "Reverse the letters of gchbbf. Reply with the reversed string only.", "answer": "fbbhcg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_22"}
+{"prompt": "Reverse the letters of gcgda. Reply with the reversed string only.", "answer": "adgcg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_24"}
+{"prompt": "Reverse the letters of fdhfhfa. Reply with the reversed string only.", "answer": "afhfhdf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_25"}
+{"prompt": "Reverse the letters of afgff. Reply with the reversed string only.", "answer": "ffgfa", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_26"}
+{"prompt": "Reverse the letters of bgegcdc. Reply with the reversed string only.", "answer": "cdcgegb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_27"}
+{"prompt": "Reverse the letters of hghfch. Reply with the reversed string only.", "answer": "hcfhgh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_28"}
+{"prompt": "Reverse the letters of fhdafe. Reply with the reversed string only.", "answer": "efadhf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_29"}
+{"prompt": "Reverse the letters of eefdbd. Reply with the reversed string only.", "answer": "dbdfee", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_30"}
+{"prompt": "Reverse the letters of bcahbdd. Reply with the reversed string only.", "answer": "ddbhacb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_31"}
+{"prompt": "Reverse the letters of agdafh. Reply with the reversed string only.", "answer": "hfadga", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_33"}
+{"prompt": "Reverse the letters of dddcc. Reply with the reversed string only.", "answer": "ccddd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_34"}
+{"prompt": "Reverse the letters of cedd. Reply with the reversed string only.", "answer": "ddec", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_35"}
+{"prompt": "Reverse the letters of eaab. Reply with the reversed string only.", "answer": "baae", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_36"}
+{"prompt": "Reverse the letters of eeaeha. Reply with the reversed string only.", "answer": "aheaee", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_37"}
+{"prompt": "Reverse the letters of hfeeh. Reply with the reversed string only.", "answer": "heefh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_38"}
+{"prompt": "Reverse the letters of fabcbgd. Reply with the reversed string only.", "answer": "dgbcbaf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_39"}
+{"prompt": "Reverse the letters of feffef. Reply with the reversed string only.", "answer": "feffef", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_40"}
+{"prompt": "Reverse the letters of bhga. Reply with the reversed string only.", "answer": "aghb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_41"}
+{"prompt": "Reverse the letters of bdeaab. Reply with the reversed string only.", "answer": "baaedb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_42"}
+{"prompt": "Reverse the letters of echcg. Reply with the reversed string only.", "answer": "gchce", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_43"}
+{"prompt": "Reverse the letters of ecccbg. Reply with the reversed string only.", "answer": "gbccce", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_44"}
+{"prompt": "Reverse the letters of ffgaf. Reply with the reversed string only.", "answer": "fagff", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_45"}
+{"prompt": "Reverse the letters of fbbgghg. Reply with the reversed string only.", "answer": "ghggbbf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_46"}
+{"prompt": "Reverse the letters of hfgfa. Reply with the reversed string only.", "answer": "afgfh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_47"}
+{"prompt": "Reverse the letters of daabfc. Reply with the reversed string only.", "answer": "cfbaad", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_48"}
+{"prompt": "Reverse the letters of ehfgh. Reply with the reversed string only.", "answer": "hgfhe", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_50"}
+{"prompt": "Reverse the letters of bffhbb. Reply with the reversed string only.", "answer": "bbhffb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_51"}
+{"prompt": "Reverse the letters of hdfeghh. Reply with the reversed string only.", "answer": "hhgefdh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_52"}
+{"prompt": "Reverse the letters of hchbda. Reply with the reversed string only.", "answer": "adbhch", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_53"}
+{"prompt": "Reverse the letters of dabcc. Reply with the reversed string only.", "answer": "ccbad", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_54"}
+{"prompt": "Reverse the letters of dgef. Reply with the reversed string only.", "answer": "fegd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_55"}
+{"prompt": "Reverse the letters of ceacgfa. Reply with the reversed string only.", "answer": "afgcaec", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_56"}
+{"prompt": "Reverse the letters of bcadhc. Reply with the reversed string only.", "answer": "chdacb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_57"}
+{"prompt": "Reverse the letters of acdf. Reply with the reversed string only.", "answer": "fdca", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_58"}
+{"prompt": "Reverse the letters of bbfa. Reply with the reversed string only.", "answer": "afbb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_59"}
+{"prompt": "Reverse the letters of adaag. Reply with the reversed string only.", "answer": "gaada", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_60"}
+{"prompt": "Reverse the letters of ghcae. Reply with the reversed string only.", "answer": "eachg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_61"}
+{"prompt": "Reverse the letters of bhhh. Reply with the reversed string only.", "answer": "hhhb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_62"}
+{"prompt": "Reverse the letters of dacc. Reply with the reversed string only.", "answer": "ccad", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_63"}
+{"prompt": "Reverse the letters of cghg. Reply with the reversed string only.", "answer": "ghgc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_64"}
+{"prompt": "Reverse the letters of agadbdd. Reply with the reversed string only.", "answer": "ddbdaga", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_65"}
+{"prompt": "Reverse the letters of aghaf. Reply with the reversed string only.", "answer": "fahga", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_66"}
+{"prompt": "Reverse the letters of ecga. Reply with the reversed string only.", "answer": "agce", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_67"}
+{"prompt": "Reverse the letters of abddcbb. Reply with the reversed string only.", "answer": "bbcddba", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_68"}
+{"prompt": "Reverse the letters of fegbhg. Reply with the reversed string only.", "answer": "ghbgef", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_69"}
+{"prompt": "Reverse the letters of babfchh. Reply with the reversed string only.", "answer": "hhcfbab", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_70"}
+{"prompt": "Reverse the letters of dfagdb. Reply with the reversed string only.", "answer": "bdgafd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_71"}
+{"prompt": "Reverse the letters of babhe. Reply with the reversed string only.", "answer": "ehbab", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_72"}
+{"prompt": "Reverse the letters of gbagc. Reply with the reversed string only.", "answer": "cgabg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_73"}
+{"prompt": "Reverse the letters of dhdeh. Reply with the reversed string only.", "answer": "hedhd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_74"}
+{"prompt": "Reverse the letters of ddccf. Reply with the reversed string only.", "answer": "fccdd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_75"}
+{"prompt": "Reverse the letters of bccghbe. Reply with the reversed string only.", "answer": "ebhgccb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_76"}
+{"prompt": "Reverse the letters of cggac. Reply with the reversed string only.", "answer": "caggc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_77"}
+{"prompt": "Reverse the letters of fehcgd. Reply with the reversed string only.", "answer": "dgchef", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_78"}
+{"prompt": "Reverse the letters of ccaee. Reply with the reversed string only.", "answer": "eeacc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_79"}
+{"prompt": "Reverse the letters of adcgbhg. Reply with the reversed string only.", "answer": "ghbgcda", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_80"}
+{"prompt": "Reverse the letters of bgbagh. Reply with the reversed string only.", "answer": "hgabgb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_81"}
+{"prompt": "Reverse the letters of abhbg. Reply with the reversed string only.", "answer": "gbhba", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_82"}
+{"prompt": "Reverse the letters of fadg. Reply with the reversed string only.", "answer": "gdaf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_84"}
+{"prompt": "Reverse the letters of ffbbb. Reply with the reversed string only.", "answer": "bbbff", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_86"}
+{"prompt": "Reverse the letters of hbdbf. Reply with the reversed string only.", "answer": "fbdbh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_87"}
+{"prompt": "Reverse the letters of heccfbc. Reply with the reversed string only.", "answer": "cbfcceh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_88"}
+{"prompt": "Reverse the letters of fbeeh. Reply with the reversed string only.", "answer": "heebf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_89"}
+{"prompt": "Reverse the letters of afgfebb. Reply with the reversed string only.", "answer": "bbefgfa", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_90"}
+{"prompt": "Reverse the letters of dfhfdh. Reply with the reversed string only.", "answer": "hdfhfd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_91"}
+{"prompt": "Reverse the letters of ggdafah. Reply with the reversed string only.", "answer": "hafadgg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_92"}
+{"prompt": "Reverse the letters of fhecbfb. Reply with the reversed string only.", "answer": "bfbcehf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_93"}
+{"prompt": "Reverse the letters of bagfdhb. Reply with the reversed string only.", "answer": "bhdfgab", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_94"}
+{"prompt": "Reverse the letters of dgehgfe. Reply with the reversed string only.", "answer": "efghegd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_95"}
+{"prompt": "Reverse the letters of fcedbg. Reply with the reversed string only.", "answer": "gbdecf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_96"}
+{"prompt": "Reverse the letters of fabc. Reply with the reversed string only.", "answer": "cbaf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_97"}
+{"prompt": "Reverse the letters of echbffg. Reply with the reversed string only.", "answer": "gffbhce", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_98"}
+{"prompt": "Reverse the letters of bfhc. Reply with the reversed string only.", "answer": "chfb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_99"}
+{"prompt": "Reverse the letters of egfg. Reply with the reversed string only.", "answer": "gfge", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_100"}
+{"prompt": "Reverse the letters of ddeag. Reply with the reversed string only.", "answer": "gaedd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_101"}
+{"prompt": "Reverse the letters of hebgbh. Reply with the reversed string only.", "answer": "hbgbeh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_102"}
+{"prompt": "Reverse the letters of bhec. Reply with the reversed string only.", "answer": "cehb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_103"}
+{"prompt": "Reverse the letters of ebcgd. Reply with the reversed string only.", "answer": "dgcbe", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_104"}
+{"prompt": "Reverse the letters of eeeh. Reply with the reversed string only.", "answer": "heee", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_105"}
+{"prompt": "Reverse the letters of bbef. Reply with the reversed string only.", "answer": "febb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_106"}
+{"prompt": "Reverse the letters of dfcfgfh. Reply with the reversed string only.", "answer": "hfgfcfd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_107"}
+{"prompt": "Reverse the letters of habcf. Reply with the reversed string only.", "answer": "fcbah", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_108"}
+{"prompt": "Reverse the letters of abceeee. Reply with the reversed string only.", "answer": "eeeecba", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_109"}
+{"prompt": "Reverse the letters of dgedafh. Reply with the reversed string only.", "answer": "hfadegd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_110"}
+{"prompt": "Reverse the letters of aaadgg. Reply with the reversed string only.", "answer": "ggdaaa", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_111"}
+{"prompt": "Reverse the letters of aehdc. Reply with the reversed string only.", "answer": "cdhea", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_112"}
+{"prompt": "Reverse the letters of bagcg. Reply with the reversed string only.", "answer": "gcgab", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_113"}
+{"prompt": "Reverse the letters of dhdb. Reply with the reversed string only.", "answer": "bdhd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_114"}
+{"prompt": "Reverse the letters of eeadbg. Reply with the reversed string only.", "answer": "gbdaee", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_115"}
+{"prompt": "Reverse the letters of afgedb. Reply with the reversed string only.", "answer": "bdegfa", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_116"}
+{"prompt": "Reverse the letters of dbbcea. Reply with the reversed string only.", "answer": "aecbbd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_117"}
+{"prompt": "Reverse the letters of bfdea. Reply with the reversed string only.", "answer": "aedfb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_118"}
+{"prompt": "Reverse the letters of heae. Reply with the reversed string only.", "answer": "eaeh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_119"}
+{"prompt": "Reverse the letters of bghbheb. Reply with the reversed string only.", "answer": "behbhgb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_120"}
+{"prompt": "Reverse the letters of gaab. Reply with the reversed string only.", "answer": "baag", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_121"}
+{"prompt": "Reverse the letters of cddaafd. Reply with the reversed string only.", "answer": "dfaaddc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_122"}
+{"prompt": "Reverse the letters of acbecce. Reply with the reversed string only.", "answer": "eccebca", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_123"}
+{"prompt": "Reverse the letters of beeagg. Reply with the reversed string only.", "answer": "ggaeeb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_124"}
+{"prompt": "Reverse the letters of dbahahh. Reply with the reversed string only.", "answer": "hhahabd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_125"}
+{"prompt": "Reverse the letters of egafd. Reply with the reversed string only.", "answer": "dfage", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_126"}
+{"prompt": "Reverse the letters of hgdg. Reply with the reversed string only.", "answer": "gdgh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_127"}
+{"prompt": "Reverse the letters of bfcc. Reply with the reversed string only.", "answer": "ccfb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_128"}
+{"prompt": "Reverse the letters of bcfcfcf. Reply with the reversed string only.", "answer": "fcfcfcb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_129"}
+{"prompt": "Reverse the letters of aadgb. Reply with the reversed string only.", "answer": "bgdaa", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_130"}
+{"prompt": "Reverse the letters of gdhc. Reply with the reversed string only.", "answer": "chdg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_131"}
+{"prompt": "Reverse the letters of bhfh. Reply with the reversed string only.", "answer": "hfhb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_132"}
+{"prompt": "Reverse the letters of hagc. Reply with the reversed string only.", "answer": "cgah", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_134"}
+{"prompt": "Reverse the letters of bffeac. Reply with the reversed string only.", "answer": "caeffb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_135"}
+{"prompt": "Reverse the letters of ccgfg. Reply with the reversed string only.", "answer": "gfgcc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_136"}
+{"prompt": "Reverse the letters of dffg. Reply with the reversed string only.", "answer": "gffd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_137"}
+{"prompt": "Reverse the letters of bbbhhaa. Reply with the reversed string only.", "answer": "aahhbbb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_138"}
+{"prompt": "Reverse the letters of hbhaeba. Reply with the reversed string only.", "answer": "abeahbh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_139"}
+{"prompt": "Reverse the letters of eehgf. Reply with the reversed string only.", "answer": "fghee", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_140"}
+{"prompt": "Reverse the letters of dhcfhd. Reply with the reversed string only.", "answer": "dhfchd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_141"}
+{"prompt": "Reverse the letters of ehdeefb. Reply with the reversed string only.", "answer": "bfeedhe", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_142"}
+{"prompt": "Reverse the letters of fhhgbfe. Reply with the reversed string only.", "answer": "efbghhf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_143"}
+{"prompt": "Reverse the letters of fhhbe. Reply with the reversed string only.", "answer": "ebhhf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_144"}
+{"prompt": "Reverse the letters of cbhahdf. Reply with the reversed string only.", "answer": "fdhahbc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_145"}
+{"prompt": "Reverse the letters of cfedge. Reply with the reversed string only.", "answer": "egdefc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_146"}
+{"prompt": "Reverse the letters of begc. Reply with the reversed string only.", "answer": "cgeb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_147"}
+{"prompt": "Reverse the letters of fcfd. Reply with the reversed string only.", "answer": "dfcf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_148"}
+{"prompt": "Reverse the letters of eaadeb. Reply with the reversed string only.", "answer": "bedaae", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_149"}
+{"prompt": "Reverse the letters of efcfhf. Reply with the reversed string only.", "answer": "fhfcfe", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_150"}
+{"prompt": "Reverse the letters of fgfh. Reply with the reversed string only.", "answer": "hfgf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_151"}
+{"prompt": "Reverse the letters of chgff. Reply with the reversed string only.", "answer": "ffghc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_152"}
+{"prompt": "Reverse the letters of cdbcc. Reply with the reversed string only.", "answer": "ccbdc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_153"}
+{"prompt": "Reverse the letters of dbfbbh. Reply with the reversed string only.", "answer": "hbbfbd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_154"}
+{"prompt": "Reverse the letters of dccfhf. Reply with the reversed string only.", "answer": "fhfccd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_155"}
+{"prompt": "Reverse the letters of bbbh. Reply with the reversed string only.", "answer": "hbbb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_156"}
+{"prompt": "Reverse the letters of ghcg. Reply with the reversed string only.", "answer": "gchg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_157"}
+{"prompt": "Reverse the letters of cfcddd. Reply with the reversed string only.", "answer": "dddcfc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_158"}
+{"prompt": "Reverse the letters of edbbbba. Reply with the reversed string only.", "answer": "abbbbde", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_159"}
+{"prompt": "Reverse the letters of hdhd. Reply with the reversed string only.", "answer": "dhdh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_160"}
+{"prompt": "Reverse the letters of fafh. Reply with the reversed string only.", "answer": "hfaf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_161"}
+{"prompt": "Reverse the letters of gahgh. Reply with the reversed string only.", "answer": "hghag", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_162"}
+{"prompt": "Reverse the letters of dhhfhgg. Reply with the reversed string only.", "answer": "gghfhhd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_163"}
+{"prompt": "Reverse the letters of egabf. Reply with the reversed string only.", "answer": "fbage", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_164"}
+{"prompt": "Reverse the letters of hchd. Reply with the reversed string only.", "answer": "dhch", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_165"}
+{"prompt": "Reverse the letters of ehdb. Reply with the reversed string only.", "answer": "bdhe", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_166"}
+{"prompt": "Reverse the letters of fbfffh. Reply with the reversed string only.", "answer": "hfffbf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_167"}
+{"prompt": "Reverse the letters of gbbfce. Reply with the reversed string only.", "answer": "ecfbbg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_168"}
+{"prompt": "Reverse the letters of cbacbaf. Reply with the reversed string only.", "answer": "fabcabc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_169"}
+{"prompt": "Reverse the letters of cdebaf. Reply with the reversed string only.", "answer": "fabedc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_170"}
+{"prompt": "Reverse the letters of gfddeeb. Reply with the reversed string only.", "answer": "beeddfg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_171"}
+{"prompt": "Reverse the letters of adab. Reply with the reversed string only.", "answer": "bada", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_172"}
+{"prompt": "Reverse the letters of befhc. Reply with the reversed string only.", "answer": "chfeb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_173"}
+{"prompt": "Reverse the letters of dccfd. Reply with the reversed string only.", "answer": "dfccd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_174"}
+{"prompt": "Reverse the letters of befga. Reply with the reversed string only.", "answer": "agfeb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_175"}
+{"prompt": "Reverse the letters of egfeb. Reply with the reversed string only.", "answer": "befge", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_176"}
+{"prompt": "Reverse the letters of fhdaec. Reply with the reversed string only.", "answer": "ceadhf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_177"}
+{"prompt": "Reverse the letters of dcbcde. Reply with the reversed string only.", "answer": "edcbcd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_178"}
+{"prompt": "Reverse the letters of eacbae. Reply with the reversed string only.", "answer": "eabcae", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_179"}
+{"prompt": "Reverse the letters of bchbhcg. Reply with the reversed string only.", "answer": "gchbhcb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_180"}
+{"prompt": "Reverse the letters of facfhb. Reply with the reversed string only.", "answer": "bhfcaf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_181"}
+{"prompt": "Reverse the letters of aeahcfe. Reply with the reversed string only.", "answer": "efchaea", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_183"}
+{"prompt": "Reverse the letters of dacad. Reply with the reversed string only.", "answer": "dacad", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_184"}
+{"prompt": "Reverse the letters of ecbhcbf. Reply with the reversed string only.", "answer": "fbchbce", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_185"}
+{"prompt": "Reverse the letters of eghcfcf. Reply with the reversed string only.", "answer": "fcfchge", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_186"}
+{"prompt": "Reverse the letters of bbeaheh. Reply with the reversed string only.", "answer": "hehaebb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_187"}
+{"prompt": "Reverse the letters of baac. Reply with the reversed string only.", "answer": "caab", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_188"}
+{"prompt": "Reverse the letters of feea. Reply with the reversed string only.", "answer": "aeef", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_189"}
+{"prompt": "Reverse the letters of eaeb. Reply with the reversed string only.", "answer": "beae", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_190"}
+{"prompt": "Reverse the letters of ddhg. Reply with the reversed string only.", "answer": "ghdd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_191"}
+{"prompt": "Reverse the letters of hdefd. Reply with the reversed string only.", "answer": "dfedh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_192"}
+{"prompt": "Reverse the letters of eahcdaa. Reply with the reversed string only.", "answer": "aadchae", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_193"}
+{"prompt": "Reverse the letters of hech. Reply with the reversed string only.", "answer": "hceh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_194"}
+{"prompt": "Reverse the letters of cebheh. Reply with the reversed string only.", "answer": "hehbec", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_195"}
+{"prompt": "Reverse the letters of hbaaffa. Reply with the reversed string only.", "answer": "affaabh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_196"}
+{"prompt": "Reverse the letters of dahee. Reply with the reversed string only.", "answer": "eehad", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_197"}
+{"prompt": "Reverse the letters of bghgcd. Reply with the reversed string only.", "answer": "dcghgb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_198"}
+{"prompt": "Reverse the letters of agha. Reply with the reversed string only.", "answer": "ahga", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_199"}
+{"prompt": "Reverse the letters of cachcfg. Reply with the reversed string only.", "answer": "gfchcac", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_200"}
+{"prompt": "Reverse the letters of affccdf. Reply with the reversed string only.", "answer": "fdccffa", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_201"}
+{"prompt": "Reverse the letters of fdaa. Reply with the reversed string only.", "answer": "aadf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_202"}
+{"prompt": "Reverse the letters of dfcfab. Reply with the reversed string only.", "answer": "bafcfd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_203"}
+{"prompt": "Reverse the letters of egdbgdb. Reply with the reversed string only.", "answer": "bdgbdge", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_204"}
+{"prompt": "Reverse the letters of gfhfe. Reply with the reversed string only.", "answer": "efhfg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_205"}
+{"prompt": "Reverse the letters of egfbcad. Reply with the reversed string only.", "answer": "dacbfge", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_207"}
+{"prompt": "Reverse the letters of hffhhe. Reply with the reversed string only.", "answer": "ehhffh", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_208"}
+{"prompt": "Reverse the letters of ccbeaf. Reply with the reversed string only.", "answer": "faebcc", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_209"}
+{"prompt": "Reverse the letters of abdfcg. Reply with the reversed string only.", "answer": "gcfdba", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_210"}
+{"prompt": "Reverse the letters of eagcgh. Reply with the reversed string only.", "answer": "hgcgae", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_211"}
+{"prompt": "Reverse the letters of gbhgcca. Reply with the reversed string only.", "answer": "accghbg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_212"}
+{"prompt": "Reverse the letters of fchha. Reply with the reversed string only.", "answer": "ahhcf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_213"}
+{"prompt": "Reverse the letters of faecgcd. Reply with the reversed string only.", "answer": "dcgceaf", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_214"}
+{"prompt": "Reverse the letters of hcaa. Reply with the reversed string only.", "answer": "aach", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_215"}
+{"prompt": "Reverse the letters of bdeab. Reply with the reversed string only.", "answer": "baedb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_216"}
+{"prompt": "Reverse the letters of ghdga. Reply with the reversed string only.", "answer": "agdhg", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_217"}
+{"prompt": "Reverse the letters of bddfe. Reply with the reversed string only.", "answer": "efddb", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_218"}
+{"prompt": "Reverse the letters of dhfb. Reply with the reversed string only.", "answer": "bfhd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_220"}
+{"prompt": "Reverse the letters of dcefgge. Reply with the reversed string only.", "answer": "eggfecd", "suite": "sequence", "grade": "exact_word", "kind": "reverse", "id": "syn_reverse_dev_221"}
+{"prompt": "Sort these numbers ascending: 22, 6, 17, 12. Reply with them separated by commas.", "answer": "6, 12, 17, 22", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_0"}
+{"prompt": "Sort these numbers ascending: 10, 26, 11. Reply with them separated by commas.", "answer": "10, 11, 26", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_1"}
+{"prompt": "Sort these numbers ascending: 27, 17, 29, 20. Reply with them separated by commas.", "answer": "17, 20, 27, 29", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_2"}
+{"prompt": "Sort these numbers ascending: 27, 30, 36. Reply with them separated by commas.", "answer": "27, 30, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_3"}
+{"prompt": "Sort these numbers ascending: 28, 3, 9, 33, 18. Reply with them separated by commas.", "answer": "3, 9, 18, 28, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_4"}
+{"prompt": "Sort these numbers ascending: 14, 4, 28. Reply with them separated by commas.", "answer": "4, 14, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_5"}
+{"prompt": "Sort these numbers ascending: 30, 6, 18. Reply with them separated by commas.", "answer": "6, 18, 30", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_6"}
+{"prompt": "Sort these numbers ascending: 16, 21, 36. Reply with them separated by commas.", "answer": "16, 21, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_7"}
+{"prompt": "Sort these numbers ascending: 12, 34, 20. Reply with them separated by commas.", "answer": "12, 20, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_8"}
+{"prompt": "Sort these numbers ascending: 36, 37, 21, 4. Reply with them separated by commas.", "answer": "4, 21, 36, 37", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_9"}
+{"prompt": "Sort these numbers ascending: 1, 33, 19, 17. Reply with them separated by commas.", "answer": "1, 17, 19, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_10"}
+{"prompt": "Sort these numbers ascending: 9, 21, 26. Reply with them separated by commas.", "answer": "9, 21, 26", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_11"}
+{"prompt": "Sort these numbers ascending: 18, 13, 15, 33, 25. Reply with them separated by commas.", "answer": "13, 15, 18, 25, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_12"}
+{"prompt": "Sort these numbers ascending: 24, 17, 28, 13. Reply with them separated by commas.", "answer": "13, 17, 24, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_13"}
+{"prompt": "Sort these numbers ascending: 39, 8, 2. Reply with them separated by commas.", "answer": "2, 8, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_14"}
+{"prompt": "Sort these numbers ascending: 10, 2, 8, 14, 20. Reply with them separated by commas.", "answer": "2, 8, 10, 14, 20", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_15"}
+{"prompt": "Sort these numbers ascending: 32, 19, 18, 7. Reply with them separated by commas.", "answer": "7, 18, 19, 32", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_16"}
+{"prompt": "Sort these numbers ascending: 12, 28, 18. Reply with them separated by commas.", "answer": "12, 18, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_17"}
+{"prompt": "Sort these numbers ascending: 14, 2, 17, 12, 35. Reply with them separated by commas.", "answer": "2, 12, 14, 17, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_18"}
+{"prompt": "Sort these numbers ascending: 4, 32, 18, 21. Reply with them separated by commas.", "answer": "4, 18, 21, 32", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_19"}
+{"prompt": "Sort these numbers ascending: 14, 38, 37, 31, 15. Reply with them separated by commas.", "answer": "14, 15, 31, 37, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_20"}
+{"prompt": "Sort these numbers ascending: 10, 8, 16, 20. Reply with them separated by commas.", "answer": "8, 10, 16, 20", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_21"}
+{"prompt": "Sort these numbers ascending: 9, 5, 2, 24. Reply with them separated by commas.", "answer": "2, 5, 9, 24", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_22"}
+{"prompt": "Sort these numbers ascending: 36, 11, 4. Reply with them separated by commas.", "answer": "4, 11, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_23"}
+{"prompt": "Sort these numbers ascending: 13, 20, 37. Reply with them separated by commas.", "answer": "13, 20, 37", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_24"}
+{"prompt": "Sort these numbers ascending: 39, 33, 35, 14, 15. Reply with them separated by commas.", "answer": "14, 15, 33, 35, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_25"}
+{"prompt": "Sort these numbers ascending: 6, 39, 34, 14. Reply with them separated by commas.", "answer": "6, 14, 34, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_26"}
+{"prompt": "Sort these numbers ascending: 37, 10, 30. Reply with them separated by commas.", "answer": "10, 30, 37", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_27"}
+{"prompt": "Sort these numbers ascending: 35, 5, 13, 15. Reply with them separated by commas.", "answer": "5, 13, 15, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_28"}
+{"prompt": "Sort these numbers ascending: 28, 23, 3. Reply with them separated by commas.", "answer": "3, 23, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_29"}
+{"prompt": "Sort these numbers ascending: 29, 30, 8, 5, 1. Reply with them separated by commas.", "answer": "1, 5, 8, 29, 30", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_30"}
+{"prompt": "Sort these numbers ascending: 28, 23, 2, 14, 17. Reply with them separated by commas.", "answer": "2, 14, 17, 23, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_31"}
+{"prompt": "Sort these numbers ascending: 19, 6, 9, 28. Reply with them separated by commas.", "answer": "6, 9, 19, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_32"}
+{"prompt": "Sort these numbers ascending: 4, 1, 8, 30, 7. Reply with them separated by commas.", "answer": "1, 4, 7, 8, 30", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_33"}
+{"prompt": "Sort these numbers ascending: 30, 13, 35, 23. Reply with them separated by commas.", "answer": "13, 23, 30, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_34"}
+{"prompt": "Sort these numbers ascending: 15, 18, 4, 29. Reply with them separated by commas.", "answer": "4, 15, 18, 29", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_35"}
+{"prompt": "Sort these numbers ascending: 6, 20, 2. Reply with them separated by commas.", "answer": "2, 6, 20", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_36"}
+{"prompt": "Sort these numbers ascending: 13, 4, 37. Reply with them separated by commas.", "answer": "4, 13, 37", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_37"}
+{"prompt": "Sort these numbers ascending: 25, 12, 4, 39. Reply with them separated by commas.", "answer": "4, 12, 25, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_38"}
+{"prompt": "Sort these numbers ascending: 27, 3, 6, 20. Reply with them separated by commas.", "answer": "3, 6, 20, 27", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_39"}
+{"prompt": "Sort these numbers ascending: 26, 6, 28. Reply with them separated by commas.", "answer": "6, 26, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_40"}
+{"prompt": "Sort these numbers ascending: 28, 38, 26. Reply with them separated by commas.", "answer": "26, 28, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_41"}
+{"prompt": "Sort these numbers ascending: 18, 28, 14, 24, 10. Reply with them separated by commas.", "answer": "10, 14, 18, 24, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_42"}
+{"prompt": "Sort these numbers ascending: 7, 14, 11, 33, 32. Reply with them separated by commas.", "answer": "7, 11, 14, 32, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_43"}
+{"prompt": "Sort these numbers ascending: 29, 11, 21, 4. Reply with them separated by commas.", "answer": "4, 11, 21, 29", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_44"}
+{"prompt": "Sort these numbers ascending: 13, 27, 19. Reply with them separated by commas.", "answer": "13, 19, 27", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_45"}
+{"prompt": "Sort these numbers ascending: 36, 30, 4, 7, 37. Reply with them separated by commas.", "answer": "4, 7, 30, 36, 37", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_46"}
+{"prompt": "Sort these numbers ascending: 21, 30, 16, 31. Reply with them separated by commas.", "answer": "16, 21, 30, 31", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_47"}
+{"prompt": "Sort these numbers ascending: 16, 4, 11, 35. Reply with them separated by commas.", "answer": "4, 11, 16, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_48"}
+{"prompt": "Sort these numbers ascending: 10, 3, 30, 2, 27. Reply with them separated by commas.", "answer": "2, 3, 10, 27, 30", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_49"}
+{"prompt": "Sort these numbers ascending: 13, 7, 39, 23, 19. Reply with them separated by commas.", "answer": "7, 13, 19, 23, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_50"}
+{"prompt": "Sort these numbers ascending: 34, 22, 27. Reply with them separated by commas.", "answer": "22, 27, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_51"}
+{"prompt": "Sort these numbers ascending: 12, 1, 16. Reply with them separated by commas.", "answer": "1, 12, 16", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_52"}
+{"prompt": "Sort these numbers ascending: 35, 31, 8. Reply with them separated by commas.", "answer": "8, 31, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_53"}
+{"prompt": "Sort these numbers ascending: 28, 13, 23, 25, 10. Reply with them separated by commas.", "answer": "10, 13, 23, 25, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_54"}
+{"prompt": "Sort these numbers ascending: 37, 35, 2, 25, 13. Reply with them separated by commas.", "answer": "2, 13, 25, 35, 37", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_55"}
+{"prompt": "Sort these numbers ascending: 31, 28, 22, 26, 24. Reply with them separated by commas.", "answer": "22, 24, 26, 28, 31", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_56"}
+{"prompt": "Sort these numbers ascending: 30, 8, 35, 22. Reply with them separated by commas.", "answer": "8, 22, 30, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_57"}
+{"prompt": "Sort these numbers ascending: 35, 9, 8. Reply with them separated by commas.", "answer": "8, 9, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_58"}
+{"prompt": "Sort these numbers ascending: 11, 8, 36, 5. Reply with them separated by commas.", "answer": "5, 8, 11, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_59"}
+{"prompt": "Sort these numbers ascending: 35, 11, 30, 6. Reply with them separated by commas.", "answer": "6, 11, 30, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_60"}
+{"prompt": "Sort these numbers ascending: 39, 34, 31, 16. Reply with them separated by commas.", "answer": "16, 31, 34, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_61"}
+{"prompt": "Sort these numbers ascending: 28, 31, 24, 17. Reply with them separated by commas.", "answer": "17, 24, 28, 31", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_62"}
+{"prompt": "Sort these numbers ascending: 23, 9, 21, 19, 38. Reply with them separated by commas.", "answer": "9, 19, 21, 23, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_63"}
+{"prompt": "Sort these numbers ascending: 31, 22, 33, 10. Reply with them separated by commas.", "answer": "10, 22, 31, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_64"}
+{"prompt": "Sort these numbers ascending: 31, 30, 24, 8. Reply with them separated by commas.", "answer": "8, 24, 30, 31", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_65"}
+{"prompt": "Sort these numbers ascending: 29, 1, 21, 5. Reply with them separated by commas.", "answer": "1, 5, 21, 29", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_66"}
+{"prompt": "Sort these numbers ascending: 38, 26, 14. Reply with them separated by commas.", "answer": "14, 26, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_67"}
+{"prompt": "Sort these numbers ascending: 29, 17, 5. Reply with them separated by commas.", "answer": "5, 17, 29", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_68"}
+{"prompt": "Sort these numbers ascending: 15, 36, 1, 3. Reply with them separated by commas.", "answer": "1, 3, 15, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_69"}
+{"prompt": "Sort these numbers ascending: 3, 11, 14, 35, 38. Reply with them separated by commas.", "answer": "3, 11, 14, 35, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_70"}
+{"prompt": "Sort these numbers ascending: 9, 17, 14. Reply with them separated by commas.", "answer": "9, 14, 17", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_71"}
+{"prompt": "Sort these numbers ascending: 17, 1, 35. Reply with them separated by commas.", "answer": "1, 17, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_72"}
+{"prompt": "Sort these numbers ascending: 18, 32, 1, 37, 38. Reply with them separated by commas.", "answer": "1, 18, 32, 37, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_73"}
+{"prompt": "Sort these numbers ascending: 5, 2, 9, 35, 31. Reply with them separated by commas.", "answer": "2, 5, 9, 31, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_74"}
+{"prompt": "Sort these numbers ascending: 1, 11, 32, 33, 17. Reply with them separated by commas.", "answer": "1, 11, 17, 32, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_75"}
+{"prompt": "Sort these numbers ascending: 13, 28, 24, 23, 18. Reply with them separated by commas.", "answer": "13, 18, 23, 24, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_76"}
+{"prompt": "Sort these numbers ascending: 35, 1, 29, 7. Reply with them separated by commas.", "answer": "1, 7, 29, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_77"}
+{"prompt": "Sort these numbers ascending: 28, 24, 26, 21. Reply with them separated by commas.", "answer": "21, 24, 26, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_78"}
+{"prompt": "Sort these numbers ascending: 1, 39, 16, 32, 31. Reply with them separated by commas.", "answer": "1, 16, 31, 32, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_79"}
+{"prompt": "Sort these numbers ascending: 30, 3, 13. Reply with them separated by commas.", "answer": "3, 13, 30", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_80"}
+{"prompt": "Sort these numbers ascending: 27, 20, 12, 38, 6. Reply with them separated by commas.", "answer": "6, 12, 20, 27, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_81"}
+{"prompt": "Sort these numbers ascending: 35, 18, 11, 13. Reply with them separated by commas.", "answer": "11, 13, 18, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_82"}
+{"prompt": "Sort these numbers ascending: 29, 30, 7, 14. Reply with them separated by commas.", "answer": "7, 14, 29, 30", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_83"}
+{"prompt": "Sort these numbers ascending: 22, 11, 3. Reply with them separated by commas.", "answer": "3, 11, 22", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_84"}
+{"prompt": "Sort these numbers ascending: 28, 8, 21, 19, 31. Reply with them separated by commas.", "answer": "8, 19, 21, 28, 31", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_85"}
+{"prompt": "Sort these numbers ascending: 36, 5, 15. Reply with them separated by commas.", "answer": "5, 15, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_86"}
+{"prompt": "Sort these numbers ascending: 36, 26, 28. Reply with them separated by commas.", "answer": "26, 28, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_87"}
+{"prompt": "Sort these numbers ascending: 33, 10, 7, 24, 26. Reply with them separated by commas.", "answer": "7, 10, 24, 26, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_88"}
+{"prompt": "Sort these numbers ascending: 21, 7, 2. Reply with them separated by commas.", "answer": "2, 7, 21", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_89"}
+{"prompt": "Sort these numbers ascending: 8, 32, 21, 25, 38. Reply with them separated by commas.", "answer": "8, 21, 25, 32, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_90"}
+{"prompt": "Sort these numbers ascending: 15, 37, 7. Reply with them separated by commas.", "answer": "7, 15, 37", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_91"}
+{"prompt": "Sort these numbers ascending: 9, 6, 12, 32, 1. Reply with them separated by commas.", "answer": "1, 6, 9, 12, 32", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_92"}
+{"prompt": "Sort these numbers ascending: 6, 27, 19, 21. Reply with them separated by commas.", "answer": "6, 19, 21, 27", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_93"}
+{"prompt": "Sort these numbers ascending: 16, 9, 38. Reply with them separated by commas.", "answer": "9, 16, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_94"}
+{"prompt": "Sort these numbers ascending: 1, 20, 13. Reply with them separated by commas.", "answer": "1, 13, 20", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_95"}
+{"prompt": "Sort these numbers ascending: 14, 27, 30. Reply with them separated by commas.", "answer": "14, 27, 30", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_96"}
+{"prompt": "Sort these numbers ascending: 24, 30, 12, 16. Reply with them separated by commas.", "answer": "12, 16, 24, 30", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_97"}
+{"prompt": "Sort these numbers ascending: 4, 17, 24, 9, 39. Reply with them separated by commas.", "answer": "4, 9, 17, 24, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_98"}
+{"prompt": "Sort these numbers ascending: 21, 23, 6. Reply with them separated by commas.", "answer": "6, 21, 23", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_99"}
+{"prompt": "Sort these numbers ascending: 2, 18, 15, 22. Reply with them separated by commas.", "answer": "2, 15, 18, 22", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_100"}
+{"prompt": "Sort these numbers ascending: 21, 3, 12. Reply with them separated by commas.", "answer": "3, 12, 21", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_101"}
+{"prompt": "Sort these numbers ascending: 25, 14, 6, 33, 4. Reply with them separated by commas.", "answer": "4, 6, 14, 25, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_102"}
+{"prompt": "Sort these numbers ascending: 30, 2, 35, 32. Reply with them separated by commas.", "answer": "2, 30, 32, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_103"}
+{"prompt": "Sort these numbers ascending: 15, 18, 37, 30. Reply with them separated by commas.", "answer": "15, 18, 30, 37", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_104"}
+{"prompt": "Sort these numbers ascending: 35, 33, 9. Reply with them separated by commas.", "answer": "9, 33, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_105"}
+{"prompt": "Sort these numbers ascending: 38, 8, 13, 20, 37. Reply with them separated by commas.", "answer": "8, 13, 20, 37, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_106"}
+{"prompt": "Sort these numbers ascending: 2, 18, 20. Reply with them separated by commas.", "answer": "2, 18, 20", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_107"}
+{"prompt": "Sort these numbers ascending: 25, 17, 35. Reply with them separated by commas.", "answer": "17, 25, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_108"}
+{"prompt": "Sort these numbers ascending: 15, 17, 31. Reply with them separated by commas.", "answer": "15, 17, 31", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_109"}
+{"prompt": "Sort these numbers ascending: 4, 21, 27, 29, 26. Reply with them separated by commas.", "answer": "4, 21, 26, 27, 29", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_110"}
+{"prompt": "Sort these numbers ascending: 13, 8, 19. Reply with them separated by commas.", "answer": "8, 13, 19", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_111"}
+{"prompt": "Sort these numbers ascending: 30, 35, 4. Reply with them separated by commas.", "answer": "4, 30, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_112"}
+{"prompt": "Sort these numbers ascending: 21, 35, 13. Reply with them separated by commas.", "answer": "13, 21, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_113"}
+{"prompt": "Sort these numbers ascending: 5, 35, 6. Reply with them separated by commas.", "answer": "5, 6, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_115"}
+{"prompt": "Sort these numbers ascending: 35, 18, 23, 26. Reply with them separated by commas.", "answer": "18, 23, 26, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_116"}
+{"prompt": "Sort these numbers ascending: 26, 16, 14. Reply with them separated by commas.", "answer": "14, 16, 26", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_117"}
+{"prompt": "Sort these numbers ascending: 5, 16, 22. Reply with them separated by commas.", "answer": "5, 16, 22", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_118"}
+{"prompt": "Sort these numbers ascending: 7, 26, 3, 9. Reply with them separated by commas.", "answer": "3, 7, 9, 26", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_119"}
+{"prompt": "Sort these numbers ascending: 24, 6, 18. Reply with them separated by commas.", "answer": "6, 18, 24", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_121"}
+{"prompt": "Sort these numbers ascending: 30, 28, 5, 19, 34. Reply with them separated by commas.", "answer": "5, 19, 28, 30, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_122"}
+{"prompt": "Sort these numbers ascending: 34, 17, 39, 38. Reply with them separated by commas.", "answer": "17, 34, 38, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_123"}
+{"prompt": "Sort these numbers ascending: 1, 34, 16, 15. Reply with them separated by commas.", "answer": "1, 15, 16, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_124"}
+{"prompt": "Sort these numbers ascending: 23, 5, 34. Reply with them separated by commas.", "answer": "5, 23, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_125"}
+{"prompt": "Sort these numbers ascending: 28, 17, 2, 33, 32. Reply with them separated by commas.", "answer": "2, 17, 28, 32, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_126"}
+{"prompt": "Sort these numbers ascending: 4, 31, 25. Reply with them separated by commas.", "answer": "4, 25, 31", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_127"}
+{"prompt": "Sort these numbers ascending: 38, 13, 11, 24. Reply with them separated by commas.", "answer": "11, 13, 24, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_128"}
+{"prompt": "Sort these numbers ascending: 19, 12, 20. Reply with them separated by commas.", "answer": "12, 19, 20", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_129"}
+{"prompt": "Sort these numbers ascending: 34, 13, 14, 25. Reply with them separated by commas.", "answer": "13, 14, 25, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_130"}
+{"prompt": "Sort these numbers ascending: 17, 31, 13, 26. Reply with them separated by commas.", "answer": "13, 17, 26, 31", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_131"}
+{"prompt": "Sort these numbers ascending: 20, 11, 28, 26. Reply with them separated by commas.", "answer": "11, 20, 26, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_132"}
+{"prompt": "Sort these numbers ascending: 28, 20, 5, 34. Reply with them separated by commas.", "answer": "5, 20, 28, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_133"}
+{"prompt": "Sort these numbers ascending: 29, 34, 9, 15, 1. Reply with them separated by commas.", "answer": "1, 9, 15, 29, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_134"}
+{"prompt": "Sort these numbers ascending: 3, 14, 7, 10. Reply with them separated by commas.", "answer": "3, 7, 10, 14", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_135"}
+{"prompt": "Sort these numbers ascending: 17, 18, 16. Reply with them separated by commas.", "answer": "16, 17, 18", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_136"}
+{"prompt": "Sort these numbers ascending: 13, 38, 21, 5. Reply with them separated by commas.", "answer": "5, 13, 21, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_137"}
+{"prompt": "Sort these numbers ascending: 22, 9, 17. Reply with them separated by commas.", "answer": "9, 17, 22", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_138"}
+{"prompt": "Sort these numbers ascending: 16, 28, 10, 26. Reply with them separated by commas.", "answer": "10, 16, 26, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_139"}
+{"prompt": "Sort these numbers ascending: 22, 27, 35. Reply with them separated by commas.", "answer": "22, 27, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_140"}
+{"prompt": "Sort these numbers ascending: 18, 34, 13, 9. Reply with them separated by commas.", "answer": "9, 13, 18, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_141"}
+{"prompt": "Sort these numbers ascending: 10, 25, 28, 9. Reply with them separated by commas.", "answer": "9, 10, 25, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_142"}
+{"prompt": "Sort these numbers ascending: 13, 39, 10, 6, 28. Reply with them separated by commas.", "answer": "6, 10, 13, 28, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_143"}
+{"prompt": "Sort these numbers ascending: 13, 33, 14. Reply with them separated by commas.", "answer": "13, 14, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_144"}
+{"prompt": "Sort these numbers ascending: 30, 27, 39, 25. Reply with them separated by commas.", "answer": "25, 27, 30, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_145"}
+{"prompt": "Sort these numbers ascending: 19, 15, 6, 32, 2. Reply with them separated by commas.", "answer": "2, 6, 15, 19, 32", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_146"}
+{"prompt": "Sort these numbers ascending: 31, 17, 35, 6, 12. Reply with them separated by commas.", "answer": "6, 12, 17, 31, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_147"}
+{"prompt": "Sort these numbers ascending: 19, 27, 16, 5, 13. Reply with them separated by commas.", "answer": "5, 13, 16, 19, 27", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_148"}
+{"prompt": "Sort these numbers ascending: 21, 14, 8, 35. Reply with them separated by commas.", "answer": "8, 14, 21, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_149"}
+{"prompt": "Sort these numbers ascending: 31, 12, 28. Reply with them separated by commas.", "answer": "12, 28, 31", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_150"}
+{"prompt": "Sort these numbers ascending: 25, 37, 13, 20. Reply with them separated by commas.", "answer": "13, 20, 25, 37", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_151"}
+{"prompt": "Sort these numbers ascending: 38, 11, 28, 9, 21. Reply with them separated by commas.", "answer": "9, 11, 21, 28, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_152"}
+{"prompt": "Sort these numbers ascending: 12, 7, 20, 11, 19. Reply with them separated by commas.", "answer": "7, 11, 12, 19, 20", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_153"}
+{"prompt": "Sort these numbers ascending: 14, 5, 2, 26. Reply with them separated by commas.", "answer": "2, 5, 14, 26", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_154"}
+{"prompt": "Sort these numbers ascending: 26, 9, 5. Reply with them separated by commas.", "answer": "5, 9, 26", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_155"}
+{"prompt": "Sort these numbers ascending: 32, 11, 37. Reply with them separated by commas.", "answer": "11, 32, 37", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_156"}
+{"prompt": "Sort these numbers ascending: 9, 22, 7. Reply with them separated by commas.", "answer": "7, 9, 22", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_157"}
+{"prompt": "Sort these numbers ascending: 32, 30, 35, 26. Reply with them separated by commas.", "answer": "26, 30, 32, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_158"}
+{"prompt": "Sort these numbers ascending: 5, 8, 7, 23, 24. Reply with them separated by commas.", "answer": "5, 7, 8, 23, 24", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_159"}
+{"prompt": "Sort these numbers ascending: 20, 23, 8. Reply with them separated by commas.", "answer": "8, 20, 23", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_160"}
+{"prompt": "Sort these numbers ascending: 19, 13, 24. Reply with them separated by commas.", "answer": "13, 19, 24", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_161"}
+{"prompt": "Sort these numbers ascending: 33, 16, 20. Reply with them separated by commas.", "answer": "16, 20, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_162"}
+{"prompt": "Sort these numbers ascending: 30, 31, 16, 14. Reply with them separated by commas.", "answer": "14, 16, 30, 31", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_163"}
+{"prompt": "Sort these numbers ascending: 19, 36, 31. Reply with them separated by commas.", "answer": "19, 31, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_164"}
+{"prompt": "Sort these numbers ascending: 33, 20, 19, 30. Reply with them separated by commas.", "answer": "19, 20, 30, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_165"}
+{"prompt": "Sort these numbers ascending: 14, 39, 12. Reply with them separated by commas.", "answer": "12, 14, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_166"}
+{"prompt": "Sort these numbers ascending: 2, 29, 25, 18, 19. Reply with them separated by commas.", "answer": "2, 18, 19, 25, 29", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_167"}
+{"prompt": "Sort these numbers ascending: 21, 19, 4, 27. Reply with them separated by commas.", "answer": "4, 19, 21, 27", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_168"}
+{"prompt": "Sort these numbers ascending: 12, 27, 31, 4, 38. Reply with them separated by commas.", "answer": "4, 12, 27, 31, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_169"}
+{"prompt": "Sort these numbers ascending: 27, 21, 26, 20, 33. Reply with them separated by commas.", "answer": "20, 21, 26, 27, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_170"}
+{"prompt": "Sort these numbers ascending: 19, 4, 31. Reply with them separated by commas.", "answer": "4, 19, 31", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_171"}
+{"prompt": "Sort these numbers ascending: 26, 4, 2. Reply with them separated by commas.", "answer": "2, 4, 26", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_172"}
+{"prompt": "Sort these numbers ascending: 7, 26, 10. Reply with them separated by commas.", "answer": "7, 10, 26", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_173"}
+{"prompt": "Sort these numbers ascending: 31, 29, 39, 20, 35. Reply with them separated by commas.", "answer": "20, 29, 31, 35, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_174"}
+{"prompt": "Sort these numbers ascending: 36, 30, 3, 29. Reply with them separated by commas.", "answer": "3, 29, 30, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_175"}
+{"prompt": "Sort these numbers ascending: 32, 34, 7. Reply with them separated by commas.", "answer": "7, 32, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_176"}
+{"prompt": "Sort these numbers ascending: 21, 17, 35. Reply with them separated by commas.", "answer": "17, 21, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_177"}
+{"prompt": "Sort these numbers ascending: 27, 6, 30, 39, 18. Reply with them separated by commas.", "answer": "6, 18, 27, 30, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_178"}
+{"prompt": "Sort these numbers ascending: 18, 28, 15, 23, 34. Reply with them separated by commas.", "answer": "15, 18, 23, 28, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_179"}
+{"prompt": "Sort these numbers ascending: 26, 14, 23, 4, 11. Reply with them separated by commas.", "answer": "4, 11, 14, 23, 26", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_180"}
+{"prompt": "Sort these numbers ascending: 4, 30, 20. Reply with them separated by commas.", "answer": "4, 20, 30", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_181"}
+{"prompt": "Sort these numbers ascending: 31, 21, 36. Reply with them separated by commas.", "answer": "21, 31, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_182"}
+{"prompt": "Sort these numbers ascending: 14, 29, 30, 36. Reply with them separated by commas.", "answer": "14, 29, 30, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_183"}
+{"prompt": "Sort these numbers ascending: 1, 3, 9, 36. Reply with them separated by commas.", "answer": "1, 3, 9, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_184"}
+{"prompt": "Sort these numbers ascending: 32, 20, 11, 29. Reply with them separated by commas.", "answer": "11, 20, 29, 32", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_185"}
+{"prompt": "Sort these numbers ascending: 22, 11, 17, 26, 34. Reply with them separated by commas.", "answer": "11, 17, 22, 26, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_186"}
+{"prompt": "Sort these numbers ascending: 9, 39, 27, 38. Reply with them separated by commas.", "answer": "9, 27, 38, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_187"}
+{"prompt": "Sort these numbers ascending: 33, 22, 8, 12. Reply with them separated by commas.", "answer": "8, 12, 22, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_188"}
+{"prompt": "Sort these numbers ascending: 10, 39, 38, 20, 13. Reply with them separated by commas.", "answer": "10, 13, 20, 38, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_189"}
+{"prompt": "Sort these numbers ascending: 27, 36, 8, 18. Reply with them separated by commas.", "answer": "8, 18, 27, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_190"}
+{"prompt": "Sort these numbers ascending: 15, 27, 3, 21, 1. Reply with them separated by commas.", "answer": "1, 3, 15, 21, 27", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_191"}
+{"prompt": "Sort these numbers ascending: 1, 7, 11. Reply with them separated by commas.", "answer": "1, 7, 11", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_192"}
+{"prompt": "Sort these numbers ascending: 16, 24, 39, 9, 27. Reply with them separated by commas.", "answer": "9, 16, 24, 27, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_193"}
+{"prompt": "Sort these numbers ascending: 33, 2, 24, 22. Reply with them separated by commas.", "answer": "2, 22, 24, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_194"}
+{"prompt": "Sort these numbers ascending: 27, 12, 21, 24, 3. Reply with them separated by commas.", "answer": "3, 12, 21, 24, 27", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_195"}
+{"prompt": "Sort these numbers ascending: 14, 13, 34. Reply with them separated by commas.", "answer": "13, 14, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_196"}
+{"prompt": "Sort these numbers ascending: 35, 4, 37, 22. Reply with them separated by commas.", "answer": "4, 22, 35, 37", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_197"}
+{"prompt": "Sort these numbers ascending: 18, 2, 13. Reply with them separated by commas.", "answer": "2, 13, 18", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_198"}
+{"prompt": "Sort these numbers ascending: 14, 19, 8, 29. Reply with them separated by commas.", "answer": "8, 14, 19, 29", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_199"}
+{"prompt": "Sort these numbers ascending: 16, 10, 15, 1. Reply with them separated by commas.", "answer": "1, 10, 15, 16", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_200"}
+{"prompt": "Sort these numbers ascending: 16, 1, 28, 33. Reply with them separated by commas.", "answer": "1, 16, 28, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_201"}
+{"prompt": "Sort these numbers ascending: 39, 20, 8, 5. Reply with them separated by commas.", "answer": "5, 8, 20, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_202"}
+{"prompt": "Sort these numbers ascending: 6, 5, 17, 14, 27. Reply with them separated by commas.", "answer": "5, 6, 14, 17, 27", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_203"}
+{"prompt": "Sort these numbers ascending: 17, 1, 7. Reply with them separated by commas.", "answer": "1, 7, 17", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_204"}
+{"prompt": "Sort these numbers ascending: 21, 15, 19, 33, 4. Reply with them separated by commas.", "answer": "4, 15, 19, 21, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_205"}
+{"prompt": "Sort these numbers ascending: 5, 21, 19, 33. Reply with them separated by commas.", "answer": "5, 19, 21, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_206"}
+{"prompt": "Sort these numbers ascending: 23, 39, 35. Reply with them separated by commas.", "answer": "23, 35, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_207"}
+{"prompt": "Sort these numbers ascending: 15, 23, 8. Reply with them separated by commas.", "answer": "8, 15, 23", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_208"}
+{"prompt": "Sort these numbers ascending: 33, 10, 12, 36. Reply with them separated by commas.", "answer": "10, 12, 33, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_209"}
+{"prompt": "Sort these numbers ascending: 14, 24, 19, 39. Reply with them separated by commas.", "answer": "14, 19, 24, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_210"}
+{"prompt": "Sort these numbers ascending: 27, 6, 21, 28, 9. Reply with them separated by commas.", "answer": "6, 9, 21, 27, 28", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_211"}
+{"prompt": "Sort these numbers ascending: 19, 39, 29, 15, 21. Reply with them separated by commas.", "answer": "15, 19, 21, 29, 39", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_212"}
+{"prompt": "Sort these numbers ascending: 34, 19, 6. Reply with them separated by commas.", "answer": "6, 19, 34", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_213"}
+{"prompt": "Sort these numbers ascending: 30, 5, 38, 34, 20. Reply with them separated by commas.", "answer": "5, 20, 30, 34, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_214"}
+{"prompt": "Sort these numbers ascending: 34, 9, 36. Reply with them separated by commas.", "answer": "9, 34, 36", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_215"}
+{"prompt": "Sort these numbers ascending: 7, 11, 25, 13. Reply with them separated by commas.", "answer": "7, 11, 13, 25", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_216"}
+{"prompt": "Sort these numbers ascending: 3, 27, 13. Reply with them separated by commas.", "answer": "3, 13, 27", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_217"}
+{"prompt": "Sort these numbers ascending: 12, 16, 1, 20. Reply with them separated by commas.", "answer": "1, 12, 16, 20", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_218"}
+{"prompt": "Sort these numbers ascending: 14, 38, 26, 19. Reply with them separated by commas.", "answer": "14, 19, 26, 38", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_219"}
+{"prompt": "Sort these numbers ascending: 15, 25, 20, 35, 6. Reply with them separated by commas.", "answer": "6, 15, 20, 25, 35", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_220"}
+{"prompt": "Sort these numbers ascending: 33, 19, 28. Reply with them separated by commas.", "answer": "19, 28, 33", "suite": "sequence", "grade": "exact_word", "kind": "sort", "id": "syn_sort_dev_221"}
+{"prompt": "Tính 9 + 25. Chỉ trả lời bằng số.", "answer": "34", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_1"}
+{"prompt": "Tính 33 + 18. Chỉ trả lời bằng số.", "answer": "51", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_7"}
+{"prompt": "Tính 27 + 38. Chỉ trả lời bằng số.", "answer": "65", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_16"}
+{"prompt": "Tính 21 + 29. Chỉ trả lời bằng số.", "answer": "50", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_18"}
+{"prompt": "Tính 31 + 6. Chỉ trả lời bằng số.", "answer": "37", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_20"}
+{"prompt": "Tính 15 + 5. Chỉ trả lời bằng số.", "answer": "20", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_23"}
+{"prompt": "Tính 7 + 19. Chỉ trả lời bằng số.", "answer": "26", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_24"}
+{"prompt": "Tính 25 + 27. Chỉ trả lời bằng số.", "answer": "52", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_27"}
+{"prompt": "Tính 22 + 10. Chỉ trả lời bằng số.", "answer": "32", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_32"}
+{"prompt": "Tính 28 + 28. Chỉ trả lời bằng số.", "answer": "56", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_33"}
+{"prompt": "Tính 4 + 7. Chỉ trả lời bằng số.", "answer": "11", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_35"}
+{"prompt": "Tính 34 + 16. Chỉ trả lời bằng số.", "answer": "50", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_37"}
+{"prompt": "Tính 17 + 28. Chỉ trả lời bằng số.", "answer": "45", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_42"}
+{"prompt": "Tính 8 + 3. Chỉ trả lời bằng số.", "answer": "11", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_43"}
+{"prompt": "Tính 15 + 8. Chỉ trả lời bằng số.", "answer": "23", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_48"}
+{"prompt": "Tính 37 + 8. Chỉ trả lời bằng số.", "answer": "45", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_49"}
+{"prompt": "Tính 14 + 32. Chỉ trả lời bằng số.", "answer": "46", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_53"}
+{"prompt": "Tính 40 + 23. Chỉ trả lời bằng số.", "answer": "63", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_57"}
+{"prompt": "Tính 2 + 28. Chỉ trả lời bằng số.", "answer": "30", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_65"}
+{"prompt": "Tính 16 + 11. Chỉ trả lời bằng số.", "answer": "27", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_72"}
+{"prompt": "Tính 36 + 6. Chỉ trả lời bằng số.", "answer": "42", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_74"}
+{"prompt": "Tính 20 + 32. Chỉ trả lời bằng số.", "answer": "52", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_82"}
+{"prompt": "Tính 3 + 15. Chỉ trả lời bằng số.", "answer": "18", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_87"}
+{"prompt": "Tính 35 + 32. Chỉ trả lời bằng số.", "answer": "67", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_111"}
+{"prompt": "Tính 17 + 7. Chỉ trả lời bằng số.", "answer": "24", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_113"}
+{"prompt": "Tính 18 + 33. Chỉ trả lời bằng số.", "answer": "51", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_114"}
+{"prompt": "Tính 3 + 6. Chỉ trả lời bằng số.", "answer": "9", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_118"}
+{"prompt": "Tính 29 + 32. Chỉ trả lời bằng số.", "answer": "61", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_120"}
+{"prompt": "Tính 33 + 13. Chỉ trả lời bằng số.", "answer": "46", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_124"}
+{"prompt": "Tính 17 + 37. Chỉ trả lời bằng số.", "answer": "54", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_129"}
+{"prompt": "Tính 33 + 31. Chỉ trả lời bằng số.", "answer": "64", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_132"}
+{"prompt": "Tính 5 + 12. Chỉ trả lời bằng số.", "answer": "17", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_134"}
+{"prompt": "Tính 2 + 38. Chỉ trả lời bằng số.", "answer": "40", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_135"}
+{"prompt": "Tính 24 + 11. Chỉ trả lời bằng số.", "answer": "35", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_137"}
+{"prompt": "Tính 3 + 25. Chỉ trả lời bằng số.", "answer": "28", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_138"}
+{"prompt": "Tính 35 + 32. Chỉ trả lời bằng số.", "answer": "67", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_143"}
+{"prompt": "Tính 16 + 4. Chỉ trả lời bằng số.", "answer": "20", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_144"}
+{"prompt": "Tính 32 + 5. Chỉ trả lời bằng số.", "answer": "37", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_150"}
+{"prompt": "Tính 17 + 32. Chỉ trả lời bằng số.", "answer": "49", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_156"}
+{"prompt": "Tính 4 + 24. Chỉ trả lời bằng số.", "answer": "28", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_157"}
+{"prompt": "Tính 30 + 37. Chỉ trả lời bằng số.", "answer": "67", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_169"}
+{"prompt": "Tính 28 + 16. Chỉ trả lời bằng số.", "answer": "44", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_170"}
+{"prompt": "Tính 27 + 4. Chỉ trả lời bằng số.", "answer": "31", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_183"}
+{"prompt": "Tính 3 + 25. Chỉ trả lời bằng số.", "answer": "28", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_184"}
+{"prompt": "Tính 18 + 8. Chỉ trả lời bằng số.", "answer": "26", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_195"}
+{"prompt": "Tính 30 + 32. Chỉ trả lời bằng số.", "answer": "62", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_203"}
+{"prompt": "Tính 35 + 26. Chỉ trả lời bằng số.", "answer": "61", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_204"}
+{"prompt": "Tính 8 + 23. Chỉ trả lời bằng số.", "answer": "31", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_207"}
+{"prompt": "Tính 33 + 12. Chỉ trả lời bằng số.", "answer": "45", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_208"}
+{"prompt": "Tính 37 + 32. Chỉ trả lời bằng số.", "answer": "69", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_210"}
+{"prompt": "Tính 27 + 22. Chỉ trả lời bằng số.", "answer": "49", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_211"}
+{"prompt": "Tính 20 + 25. Chỉ trả lời bằng số.", "answer": "45", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_214"}
+{"prompt": "Tính 17 + 1. Chỉ trả lời bằng số.", "answer": "18", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_218"}
+{"prompt": "Tính 20 + 25. Chỉ trả lời bằng số.", "answer": "45", "suite": "vietnamese", "grade": "numeric", "kind": "vi_add", "id": "syn_vi_add_dev_220"}
+{"prompt": "Đảo ngược các chữ cái của từ egdbg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gbdge", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_1"}
+{"prompt": "Đảo ngược các chữ cái của từ fbdecfd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dfcedbf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_2"}
+{"prompt": "Đảo ngược các chữ cái của từ beedb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bdeeb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_3"}
+{"prompt": "Đảo ngược các chữ cái của từ bfggdbg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gbdggfb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_4"}
+{"prompt": "Đảo ngược các chữ cái của từ fbfgd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dgfbf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_5"}
+{"prompt": "Đảo ngược các chữ cái của từ gfahfg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gfhafg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_6"}
+{"prompt": "Đảo ngược các chữ cái của từ dhfbcf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fcbfhd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_7"}
+{"prompt": "Đảo ngược các chữ cái của từ ghfcbd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dbcfhg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_8"}
+{"prompt": "Đảo ngược các chữ cái của từ aadaa. Chỉ trả lời chuỗi đảo ngược.", "answer": "aadaa", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_9"}
+{"prompt": "Đảo ngược các chữ cái của từ gfhhac. Chỉ trả lời chuỗi đảo ngược.", "answer": "cahhfg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_10"}
+{"prompt": "Đảo ngược các chữ cái của từ ebgcdb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bdcgbe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_11"}
+{"prompt": "Đảo ngược các chữ cái của từ dfaece. Chỉ trả lời chuỗi đảo ngược.", "answer": "eceafd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_12"}
+{"prompt": "Đảo ngược các chữ cái của từ fbaccg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gccabf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_13"}
+{"prompt": "Đảo ngược các chữ cái của từ bdef. Chỉ trả lời chuỗi đảo ngược.", "answer": "fedb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_14"}
+{"prompt": "Đảo ngược các chữ cái của từ aeebgc. Chỉ trả lời chuỗi đảo ngược.", "answer": "cgbeea", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_15"}
+{"prompt": "Đảo ngược các chữ cái của từ cggbbhb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bhbbggc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_16"}
+{"prompt": "Đảo ngược các chữ cái của từ acce. Chỉ trả lời chuỗi đảo ngược.", "answer": "ecca", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_17"}
+{"prompt": "Đảo ngược các chữ cái của từ hfchbh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hbhcfh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_18"}
+{"prompt": "Đảo ngược các chữ cái của từ bdfbdh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hdbfdb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_19"}
+{"prompt": "Đảo ngược các chữ cái của từ hfbgc. Chỉ trả lời chuỗi đảo ngược.", "answer": "cgbfh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_21"}
+{"prompt": "Đảo ngược các chữ cái của từ ddbhcf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fchbdd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_22"}
+{"prompt": "Đảo ngược các chữ cái của từ gffecf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fceffg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_23"}
+{"prompt": "Đảo ngược các chữ cái của từ dhcheca. Chỉ trả lời chuỗi đảo ngược.", "answer": "acehchd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_24"}
+{"prompt": "Đảo ngược các chữ cái của từ dbehcg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gchebd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_25"}
+{"prompt": "Đảo ngược các chữ cái của từ dhdbaef. Chỉ trả lời chuỗi đảo ngược.", "answer": "feabdhd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_26"}
+{"prompt": "Đảo ngược các chữ cái của từ ghef. Chỉ trả lời chuỗi đảo ngược.", "answer": "fehg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_27"}
+{"prompt": "Đảo ngược các chữ cái của từ adffedb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bdeffda", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_28"}
+{"prompt": "Đảo ngược các chữ cái của từ ageggbc. Chỉ trả lời chuỗi đảo ngược.", "answer": "cbggega", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_29"}
+{"prompt": "Đảo ngược các chữ cái của từ adcb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bcda", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_30"}
+{"prompt": "Đảo ngược các chữ cái của từ ffcecf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fcecff", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_31"}
+{"prompt": "Đảo ngược các chữ cái của từ cdhf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fhdc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_32"}
+{"prompt": "Đảo ngược các chữ cái của từ fdhh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hhdf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_33"}
+{"prompt": "Đảo ngược các chữ cái của từ ccegbg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gbgecc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_34"}
+{"prompt": "Đảo ngược các chữ cái của từ egbbebd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dbebbge", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_36"}
+{"prompt": "Đảo ngược các chữ cái của từ fghbfh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hfbhgf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_37"}
+{"prompt": "Đảo ngược các chữ cái của từ hcfdbcg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gcbdfch", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_38"}
+{"prompt": "Đảo ngược các chữ cái của từ feffgf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fgffef", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_39"}
+{"prompt": "Đảo ngược các chữ cái của từ acdefcf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fcfedca", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_40"}
+{"prompt": "Đảo ngược các chữ cái của từ cbbeccd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dccebbc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_41"}
+{"prompt": "Đảo ngược các chữ cái của từ fchfbgc. Chỉ trả lời chuỗi đảo ngược.", "answer": "cgbfhcf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_43"}
+{"prompt": "Đảo ngược các chữ cái của từ abcea. Chỉ trả lời chuỗi đảo ngược.", "answer": "aecba", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_44"}
+{"prompt": "Đảo ngược các chữ cái của từ hfaf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fafh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_45"}
+{"prompt": "Đảo ngược các chữ cái của từ bgeggh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hggegb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_46"}
+{"prompt": "Đảo ngược các chữ cái của từ edheb. Chỉ trả lời chuỗi đảo ngược.", "answer": "behde", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_47"}
+{"prompt": "Đảo ngược các chữ cái của từ gbbeg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gebbg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_48"}
+{"prompt": "Đảo ngược các chữ cái của từ dcddace. Chỉ trả lời chuỗi đảo ngược.", "answer": "ecaddcd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_49"}
+{"prompt": "Đảo ngược các chữ cái của từ hgbef. Chỉ trả lời chuỗi đảo ngược.", "answer": "febgh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_50"}
+{"prompt": "Đảo ngược các chữ cái của từ gebc. Chỉ trả lời chuỗi đảo ngược.", "answer": "cbeg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_51"}
+{"prompt": "Đảo ngược các chữ cái của từ eehh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hhee", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_52"}
+{"prompt": "Đảo ngược các chữ cái của từ hcafbhg. Chỉ trả lời chuỗi đảo ngược.", "answer": "ghbfach", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_53"}
+{"prompt": "Đảo ngược các chữ cái của từ fbechc. Chỉ trả lời chuỗi đảo ngược.", "answer": "chcebf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_54"}
+{"prompt": "Đảo ngược các chữ cái của từ dgde. Chỉ trả lời chuỗi đảo ngược.", "answer": "edgd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_55"}
+{"prompt": "Đảo ngược các chữ cái của từ afefgh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hgfefa", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_56"}
+{"prompt": "Đảo ngược các chữ cái của từ fgcaf. Chỉ trả lời chuỗi đảo ngược.", "answer": "facgf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_57"}
+{"prompt": "Đảo ngược các chữ cái của từ hdeehad. Chỉ trả lời chuỗi đảo ngược.", "answer": "daheedh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_58"}
+{"prompt": "Đảo ngược các chữ cái của từ gbfddf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fddfbg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_59"}
+{"prompt": "Đảo ngược các chữ cái của từ bcefg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gfecb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_60"}
+{"prompt": "Đảo ngược các chữ cái của từ ebabe. Chỉ trả lời chuỗi đảo ngược.", "answer": "ebabe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_61"}
+{"prompt": "Đảo ngược các chữ cái của từ gcchfb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bfhccg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_62"}
+{"prompt": "Đảo ngược các chữ cái của từ fgabh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hbagf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_63"}
+{"prompt": "Đảo ngược các chữ cái của từ bfebfe. Chỉ trả lời chuỗi đảo ngược.", "answer": "efbefb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_64"}
+{"prompt": "Đảo ngược các chữ cái của từ gdbd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dbdg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_65"}
+{"prompt": "Đảo ngược các chữ cái của từ abag. Chỉ trả lời chuỗi đảo ngược.", "answer": "gaba", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_66"}
+{"prompt": "Đảo ngược các chữ cái của từ dbfbdab. Chỉ trả lời chuỗi đảo ngược.", "answer": "badbfbd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_67"}
+{"prompt": "Đảo ngược các chữ cái của từ ffdhhha. Chỉ trả lời chuỗi đảo ngược.", "answer": "ahhhdff", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_68"}
+{"prompt": "Đảo ngược các chữ cái của từ ahed. Chỉ trả lời chuỗi đảo ngược.", "answer": "deha", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_69"}
+{"prompt": "Đảo ngược các chữ cái của từ egcf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fcge", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_70"}
+{"prompt": "Đảo ngược các chữ cái của từ befedbd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dbdefeb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_72"}
+{"prompt": "Đảo ngược các chữ cái của từ aeead. Chỉ trả lời chuỗi đảo ngược.", "answer": "daeea", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_73"}
+{"prompt": "Đảo ngược các chữ cái của từ fdgf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fgdf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_74"}
+{"prompt": "Đảo ngược các chữ cái của từ dfeggab. Chỉ trả lời chuỗi đảo ngược.", "answer": "baggefd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_75"}
+{"prompt": "Đảo ngược các chữ cái của từ afbaeh. Chỉ trả lời chuỗi đảo ngược.", "answer": "heabfa", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_76"}
+{"prompt": "Đảo ngược các chữ cái của từ dbagg. Chỉ trả lời chuỗi đảo ngược.", "answer": "ggabd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_77"}
+{"prompt": "Đảo ngược các chữ cái của từ ccfgec. Chỉ trả lời chuỗi đảo ngược.", "answer": "cegfcc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_78"}
+{"prompt": "Đảo ngược các chữ cái của từ fhbce. Chỉ trả lời chuỗi đảo ngược.", "answer": "ecbhf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_79"}
+{"prompt": "Đảo ngược các chữ cái của từ gbedgge. Chỉ trả lời chuỗi đảo ngược.", "answer": "eggdebg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_80"}
+{"prompt": "Đảo ngược các chữ cái của từ ecagedc. Chỉ trả lời chuỗi đảo ngược.", "answer": "cdegace", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_81"}
+{"prompt": "Đảo ngược các chữ cái của từ fgadeb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bedagf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_82"}
+{"prompt": "Đảo ngược các chữ cái của từ gceb. Chỉ trả lời chuỗi đảo ngược.", "answer": "becg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_83"}
+{"prompt": "Đảo ngược các chữ cái của từ eacgb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bgcae", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_84"}
+{"prompt": "Đảo ngược các chữ cái của từ hfhh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hhfh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_85"}
+{"prompt": "Đảo ngược các chữ cái của từ fege. Chỉ trả lời chuỗi đảo ngược.", "answer": "egef", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_86"}
+{"prompt": "Đảo ngược các chữ cái của từ fghf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fhgf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_87"}
+{"prompt": "Đảo ngược các chữ cái của từ cebaag. Chỉ trả lời chuỗi đảo ngược.", "answer": "gaabec", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_88"}
+{"prompt": "Đảo ngược các chữ cái của từ egebfg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gfbege", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_89"}
+{"prompt": "Đảo ngược các chữ cái của từ dace. Chỉ trả lời chuỗi đảo ngược.", "answer": "ecad", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_90"}
+{"prompt": "Đảo ngược các chữ cái của từ fbcgcd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dcgcbf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_91"}
+{"prompt": "Đảo ngược các chữ cái của từ cbcf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fcbc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_92"}
+{"prompt": "Đảo ngược các chữ cái của từ ahbha. Chỉ trả lời chuỗi đảo ngược.", "answer": "ahbha", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_93"}
+{"prompt": "Đảo ngược các chữ cái của từ geeahed. Chỉ trả lời chuỗi đảo ngược.", "answer": "dehaeeg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_94"}
+{"prompt": "Đảo ngược các chữ cái của từ gdcg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gcdg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_95"}
+{"prompt": "Đảo ngược các chữ cái của từ bhcdga. Chỉ trả lời chuỗi đảo ngược.", "answer": "agdchb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_96"}
+{"prompt": "Đảo ngược các chữ cái của từ bbbfgf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fgfbbb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_97"}
+{"prompt": "Đảo ngược các chữ cái của từ ahca. Chỉ trả lời chuỗi đảo ngược.", "answer": "acha", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_98"}
+{"prompt": "Đảo ngược các chữ cái của từ hgbac. Chỉ trả lời chuỗi đảo ngược.", "answer": "cabgh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_99"}
+{"prompt": "Đảo ngược các chữ cái của từ bafa. Chỉ trả lời chuỗi đảo ngược.", "answer": "afab", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_100"}
+{"prompt": "Đảo ngược các chữ cái của từ dbcea. Chỉ trả lời chuỗi đảo ngược.", "answer": "aecbd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_101"}
+{"prompt": "Đảo ngược các chữ cái của từ afgg. Chỉ trả lời chuỗi đảo ngược.", "answer": "ggfa", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_102"}
+{"prompt": "Đảo ngược các chữ cái của từ abhe. Chỉ trả lời chuỗi đảo ngược.", "answer": "ehba", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_103"}
+{"prompt": "Đảo ngược các chữ cái của từ eccegac. Chỉ trả lời chuỗi đảo ngược.", "answer": "cagecce", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_104"}
+{"prompt": "Đảo ngược các chữ cái của từ caagdfd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dfdgaac", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_105"}
+{"prompt": "Đảo ngược các chữ cái của từ fcbe. Chỉ trả lời chuỗi đảo ngược.", "answer": "ebcf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_106"}
+{"prompt": "Đảo ngược các chữ cái của từ fffc. Chỉ trả lời chuỗi đảo ngược.", "answer": "cfff", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_107"}
+{"prompt": "Đảo ngược các chữ cái của từ gaga. Chỉ trả lời chuỗi đảo ngược.", "answer": "agag", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_108"}
+{"prompt": "Đảo ngược các chữ cái của từ ggdh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hdgg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_109"}
+{"prompt": "Đảo ngược các chữ cái của từ fgceeb. Chỉ trả lời chuỗi đảo ngược.", "answer": "beecgf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_110"}
+{"prompt": "Đảo ngược các chữ cái của từ cbafec. Chỉ trả lời chuỗi đảo ngược.", "answer": "cefabc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_111"}
+{"prompt": "Đảo ngược các chữ cái của từ bccg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gccb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_112"}
+{"prompt": "Đảo ngược các chữ cái của từ efggc. Chỉ trả lời chuỗi đảo ngược.", "answer": "cggfe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_113"}
+{"prompt": "Đảo ngược các chữ cái của từ efcgfh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hfgcfe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_114"}
+{"prompt": "Đảo ngược các chữ cái của từ ebahbhc. Chỉ trả lời chuỗi đảo ngược.", "answer": "chbhabe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_115"}
+{"prompt": "Đảo ngược các chữ cái của từ fdea. Chỉ trả lời chuỗi đảo ngược.", "answer": "aedf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_116"}
+{"prompt": "Đảo ngược các chữ cái của từ ebdedh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hdedbe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_117"}
+{"prompt": "Đảo ngược các chữ cái của từ bdfgebh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hbegfdb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_118"}
+{"prompt": "Đảo ngược các chữ cái của từ ehffd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dffhe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_119"}
+{"prompt": "Đảo ngược các chữ cái của từ hgchcfe. Chỉ trả lời chuỗi đảo ngược.", "answer": "efchcgh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_120"}
+{"prompt": "Đảo ngược các chữ cái của từ ddbg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gbdd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_121"}
+{"prompt": "Đảo ngược các chữ cái của từ cebh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hbec", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_122"}
+{"prompt": "Đảo ngược các chữ cái của từ aabfae. Chỉ trả lời chuỗi đảo ngược.", "answer": "eafbaa", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_123"}
+{"prompt": "Đảo ngược các chữ cái của từ bebag. Chỉ trả lời chuỗi đảo ngược.", "answer": "gabeb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_124"}
+{"prompt": "Đảo ngược các chữ cái của từ dffh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hffd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_125"}
+{"prompt": "Đảo ngược các chữ cái của từ gfdhfa. Chỉ trả lời chuỗi đảo ngược.", "answer": "afhdfg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_126"}
+{"prompt": "Đảo ngược các chữ cái của từ gfac. Chỉ trả lời chuỗi đảo ngược.", "answer": "cafg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_127"}
+{"prompt": "Đảo ngược các chữ cái của từ hcaccg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gccach", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_128"}
+{"prompt": "Đảo ngược các chữ cái của từ fhgffhd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dhffghf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_129"}
+{"prompt": "Đảo ngược các chữ cái của từ bfaecdh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hdceafb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_130"}
+{"prompt": "Đảo ngược các chữ cái của từ aggcdh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hdcgga", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_131"}
+{"prompt": "Đảo ngược các chữ cái của từ bdccd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dccdb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_132"}
+{"prompt": "Đảo ngược các chữ cái của từ hgface. Chỉ trả lời chuỗi đảo ngược.", "answer": "ecafgh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_133"}
+{"prompt": "Đảo ngược các chữ cái của từ hdbhh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hhbdh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_134"}
+{"prompt": "Đảo ngược các chữ cái của từ fcabgh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hgbacf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_135"}
+{"prompt": "Đảo ngược các chữ cái của từ bhcb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bchb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_136"}
+{"prompt": "Đảo ngược các chữ cái của từ addchf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fhcdda", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_137"}
+{"prompt": "Đảo ngược các chữ cái của từ gbcdeee. Chỉ trả lời chuỗi đảo ngược.", "answer": "eeedcbg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_138"}
+{"prompt": "Đảo ngược các chữ cái của từ ebegd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dgebe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_139"}
+{"prompt": "Đảo ngược các chữ cái của từ chcdgf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fgdchc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_140"}
+{"prompt": "Đảo ngược các chữ cái của từ ggfee. Chỉ trả lời chuỗi đảo ngược.", "answer": "eefgg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_141"}
+{"prompt": "Đảo ngược các chữ cái của từ ehcg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gche", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_142"}
+{"prompt": "Đảo ngược các chữ cái của từ fghheb. Chỉ trả lời chuỗi đảo ngược.", "answer": "behhgf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_143"}
+{"prompt": "Đảo ngược các chữ cái của từ cgegagb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bgagegc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_144"}
+{"prompt": "Đảo ngược các chữ cái của từ ahhgbag. Chỉ trả lời chuỗi đảo ngược.", "answer": "gabghha", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_145"}
+{"prompt": "Đảo ngược các chữ cái của từ bfefdad. Chỉ trả lời chuỗi đảo ngược.", "answer": "dadfefb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_146"}
+{"prompt": "Đảo ngược các chữ cái của từ cgadbg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gbdagc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_147"}
+{"prompt": "Đảo ngược các chữ cái của từ abdbg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gbdba", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_148"}
+{"prompt": "Đảo ngược các chữ cái của từ cahdb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bdhac", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_149"}
+{"prompt": "Đảo ngược các chữ cái của từ fagdfd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dfdgaf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_150"}
+{"prompt": "Đảo ngược các chữ cái của từ ddafe. Chỉ trả lời chuỗi đảo ngược.", "answer": "efadd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_151"}
+{"prompt": "Đảo ngược các chữ cái của từ acghf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fhgca", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_152"}
+{"prompt": "Đảo ngược các chữ cái của từ ababehf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fhebaba", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_153"}
+{"prompt": "Đảo ngược các chữ cái của từ geec. Chỉ trả lời chuỗi đảo ngược.", "answer": "ceeg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_154"}
+{"prompt": "Đảo ngược các chữ cái của từ gdah. Chỉ trả lời chuỗi đảo ngược.", "answer": "hadg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_155"}
+{"prompt": "Đảo ngược các chữ cái của từ cbed. Chỉ trả lời chuỗi đảo ngược.", "answer": "debc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_156"}
+{"prompt": "Đảo ngược các chữ cái của từ abehdcc. Chỉ trả lời chuỗi đảo ngược.", "answer": "ccdheba", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_157"}
+{"prompt": "Đảo ngược các chữ cái của từ dcba. Chỉ trả lời chuỗi đảo ngược.", "answer": "abcd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_158"}
+{"prompt": "Đảo ngược các chữ cái của từ baacdd. Chỉ trả lời chuỗi đảo ngược.", "answer": "ddcaab", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_159"}
+{"prompt": "Đảo ngược các chữ cái của từ bdghfag. Chỉ trả lời chuỗi đảo ngược.", "answer": "gafhgdb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_160"}
+{"prompt": "Đảo ngược các chữ cái của từ aahbc. Chỉ trả lời chuỗi đảo ngược.", "answer": "cbhaa", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_161"}
+{"prompt": "Đảo ngược các chữ cái của từ aeabced. Chỉ trả lời chuỗi đảo ngược.", "answer": "decbaea", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_162"}
+{"prompt": "Đảo ngược các chữ cái của từ bccfeb. Chỉ trả lời chuỗi đảo ngược.", "answer": "befccb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_163"}
+{"prompt": "Đảo ngược các chữ cái của từ afega. Chỉ trả lời chuỗi đảo ngược.", "answer": "agefa", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_164"}
+{"prompt": "Đảo ngược các chữ cái của từ bhcb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bchb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_165"}
+{"prompt": "Đảo ngược các chữ cái của từ cgbdddh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hdddbgc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_166"}
+{"prompt": "Đảo ngược các chữ cái của từ eghce. Chỉ trả lời chuỗi đảo ngược.", "answer": "echge", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_167"}
+{"prompt": "Đảo ngược các chữ cái của từ hadhfe. Chỉ trả lời chuỗi đảo ngược.", "answer": "efhdah", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_168"}
+{"prompt": "Đảo ngược các chữ cái của từ fgaddgh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hgddagf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_169"}
+{"prompt": "Đảo ngược các chữ cái của từ bccabad. Chỉ trả lời chuỗi đảo ngược.", "answer": "dabaccb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_170"}
+{"prompt": "Đảo ngược các chữ cái của từ aahd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dhaa", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_171"}
+{"prompt": "Đảo ngược các chữ cái của từ cdddac. Chỉ trả lời chuỗi đảo ngược.", "answer": "cadddc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_172"}
+{"prompt": "Đảo ngược các chữ cái của từ fcegafg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gfagecf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_173"}
+{"prompt": "Đảo ngược các chữ cái của từ bdheedh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hdeehdb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_174"}
+{"prompt": "Đảo ngược các chữ cái của từ cgeeb. Chỉ trả lời chuỗi đảo ngược.", "answer": "beegc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_175"}
+{"prompt": "Đảo ngược các chữ cái của từ bgcg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gcgb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_176"}
+{"prompt": "Đảo ngược các chữ cái của từ eafag. Chỉ trả lời chuỗi đảo ngược.", "answer": "gafae", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_177"}
+{"prompt": "Đảo ngược các chữ cái của từ chfccd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dccfhc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_178"}
+{"prompt": "Đảo ngược các chữ cái của từ dcbg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gbcd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_179"}
+{"prompt": "Đảo ngược các chữ cái của từ ehdec. Chỉ trả lời chuỗi đảo ngược.", "answer": "cedhe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_180"}
+{"prompt": "Đảo ngược các chữ cái của từ ebdbed. Chỉ trả lời chuỗi đảo ngược.", "answer": "debdbe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_181"}
+{"prompt": "Đảo ngược các chữ cái của từ fdefbh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hbfedf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_182"}
+{"prompt": "Đảo ngược các chữ cái của từ ehfbf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fbfhe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_183"}
+{"prompt": "Đảo ngược các chữ cái của từ eagaa. Chỉ trả lời chuỗi đảo ngược.", "answer": "aagae", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_184"}
+{"prompt": "Đảo ngược các chữ cái của từ ehdcbf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fbcdhe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_185"}
+{"prompt": "Đảo ngược các chữ cái của từ bhdff. Chỉ trả lời chuỗi đảo ngược.", "answer": "ffdhb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_186"}
+{"prompt": "Đảo ngược các chữ cái của từ ahag. Chỉ trả lời chuỗi đảo ngược.", "answer": "gaha", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_187"}
+{"prompt": "Đảo ngược các chữ cái của từ befchd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dhcfeb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_188"}
+{"prompt": "Đảo ngược các chữ cái của từ hbhdcg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gcdhbh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_189"}
+{"prompt": "Đảo ngược các chữ cái của từ cghdd. Chỉ trả lời chuỗi đảo ngược.", "answer": "ddhgc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_190"}
+{"prompt": "Đảo ngược các chữ cái của từ bahg. Chỉ trả lời chuỗi đảo ngược.", "answer": "ghab", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_191"}
+{"prompt": "Đảo ngược các chữ cái của từ gcgfbe. Chỉ trả lời chuỗi đảo ngược.", "answer": "ebfgcg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_192"}
+{"prompt": "Đảo ngược các chữ cái của từ affhh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hhffa", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_193"}
+{"prompt": "Đảo ngược các chữ cái của từ chfaabf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fbaafhc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_194"}
+{"prompt": "Đảo ngược các chữ cái của từ hfaf. Chỉ trả lời chuỗi đảo ngược.", "answer": "fafh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_195"}
+{"prompt": "Đảo ngược các chữ cái của từ bcegba. Chỉ trả lời chuỗi đảo ngược.", "answer": "abgecb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_196"}
+{"prompt": "Đảo ngược các chữ cái của từ debe. Chỉ trả lời chuỗi đảo ngược.", "answer": "ebed", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_197"}
+{"prompt": "Đảo ngược các chữ cái của từ deadg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gdaed", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_198"}
+{"prompt": "Đảo ngược các chữ cái của từ cccbfcg. Chỉ trả lời chuỗi đảo ngược.", "answer": "gcfbccc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_199"}
+{"prompt": "Đảo ngược các chữ cái của từ bbhfba. Chỉ trả lời chuỗi đảo ngược.", "answer": "abfhbb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_200"}
+{"prompt": "Đảo ngược các chữ cái của từ fffheh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hehfff", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_201"}
+{"prompt": "Đảo ngược các chữ cái của từ ehgcc. Chỉ trả lời chuỗi đảo ngược.", "answer": "ccghe", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_202"}
+{"prompt": "Đảo ngược các chữ cái của từ hcddd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dddch", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_203"}
+{"prompt": "Đảo ngược các chữ cái của từ badh. Chỉ trả lời chuỗi đảo ngược.", "answer": "hdab", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_204"}
+{"prompt": "Đảo ngược các chữ cái của từ hgeacb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bcaegh", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_205"}
+{"prompt": "Đảo ngược các chữ cái của từ cgge. Chỉ trả lời chuỗi đảo ngược.", "answer": "eggc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_206"}
+{"prompt": "Đảo ngược các chữ cái của từ dedccc. Chỉ trả lời chuỗi đảo ngược.", "answer": "cccded", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_207"}
+{"prompt": "Đảo ngược các chữ cái của từ hadhgd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dghdah", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_208"}
+{"prompt": "Đảo ngược các chữ cái của từ fbaggaa. Chỉ trả lời chuỗi đảo ngược.", "answer": "aaggabf", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_209"}
+{"prompt": "Đảo ngược các chữ cái của từ cfdad. Chỉ trả lời chuỗi đảo ngược.", "answer": "dadfc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_210"}
+{"prompt": "Đảo ngược các chữ cái của từ eebdb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bdbee", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_211"}
+{"prompt": "Đảo ngược các chữ cái của từ fefceaf. Chỉ trả lời chuỗi đảo ngược.", "answer": "faecfef", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_212"}
+{"prompt": "Đảo ngược các chữ cái của từ chbe. Chỉ trả lời chuỗi đảo ngược.", "answer": "ebhc", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_213"}
+{"prompt": "Đảo ngược các chữ cái của từ hahha. Chỉ trả lời chuỗi đảo ngược.", "answer": "ahhah", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_214"}
+{"prompt": "Đảo ngược các chữ cái của từ bbbdga. Chỉ trả lời chuỗi đảo ngược.", "answer": "agdbbb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_215"}
+{"prompt": "Đảo ngược các chữ cái của từ afhabd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dbahfa", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_216"}
+{"prompt": "Đảo ngược các chữ cái của từ dfbgb. Chỉ trả lời chuỗi đảo ngược.", "answer": "bgbfd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_217"}
+{"prompt": "Đảo ngược các chữ cái của từ beaac. Chỉ trả lời chuỗi đảo ngược.", "answer": "caaeb", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_218"}
+{"prompt": "Đảo ngược các chữ cái của từ gggae. Chỉ trả lời chuỗi đảo ngược.", "answer": "eaggg", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_219"}
+{"prompt": "Đảo ngược các chữ cái của từ dghe. Chỉ trả lời chuỗi đảo ngược.", "answer": "ehgd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_220"}
+{"prompt": "Đảo ngược các chữ cái của từ dhfd. Chỉ trả lời chuỗi đảo ngược.", "answer": "dfhd", "suite": "vietnamese", "grade": "exact_word", "kind": "vi_reverse", "id": "syn_vi_reverse_dev_221"}

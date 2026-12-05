@@ -1,0 +1,6 @@
+[project]
+name = "pickmeme-alpha"
+version = "0.1.0"
+description = "PickMeme Alpha 1B: own transformer, own tokenizer, own training pipeline"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2", "numpy>=1.24"]

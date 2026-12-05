@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# training output
+runs/
+
+# generated evidence: 35 GB of local reports, stores and checkpoints; keep it off GitHub
+artifacts/
+
+# weights and checkpoints (binaries, regenerate them)
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.npz
+*.tmp
+
+# logs and local backups
+*.log
+README.md.bak

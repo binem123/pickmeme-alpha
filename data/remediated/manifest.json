@@ -1,0 +1,36 @@
+{
+  "train.jsonl": {
+    "bytes": 1321044,
+    "sha256": "cd3eaaa8f1ca799853821d733396f1132cab2af489bcb01189faa6e80451c669",
+    "records": 4381
+  },
+  "dev.jsonl": {
+    "bytes": 167345,
+    "sha256": "40883b4375da5354d3778e1b0b38c32dd6dd361a25d5f0c57fb0d9915784eea4",
+    "records": 428
+  },
+  "eval.jsonl": {
+    "bytes": 5222,
+    "sha256": "b52baca55a608fc5c481276d20d34ca14fd5cb2f4fd0d9b0808392b13743c6a8",
+    "records": 21
+  },
+  "dedup_mapping.jsonl": {
+    "bytes": 1547611,
+    "sha256": "6ce700324fbf86c59b1ba4f8cbc39f7a5dbdc7b878be9821f71d415b97e83387",
+    "records": 17187
+  },
+  "source": {
+    "train": {
+      "path": "data\\synthetic\\sft_train.jsonl",
+      "records": 19998
+    },
+    "dev": {
+      "path": "data\\synthetic\\eval_dev.jsonl",
+      "records": 1998
+    },
+    "seed_eval": {
+      "path": "data\\seed\\eval_sample.jsonl",
+      "records": 15
+    }
+  }
+}

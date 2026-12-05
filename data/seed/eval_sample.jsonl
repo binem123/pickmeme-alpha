@@ -1,0 +1,15 @@
+{"id": "code_1", "suite": "coding", "grade": "exact_word", "prompt": "In Python, which built-in returns the number of items in a list? Reply with one word.", "answer": "len"}
+{"id": "code_2", "suite": "coding", "grade": "exact_word", "prompt": "Which Python keyword starts a block that always runs after try, whether or not an error happened? Reply with one word.", "answer": "finally"}
+{"id": "code_3", "suite": "coding", "grade": "exact_word", "prompt": "In C, which operator returns the address of a variable? Reply with the operator only.", "answer": "&"}
+{"id": "debug_1", "suite": "debugging", "grade": "numeric", "prompt": "A list has 5 items and the code reads index 5. How many items too far is that read? Reply with one integer.", "answer": "1"}
+{"id": "debug_2", "suite": "debugging", "grade": "exact_word", "prompt": "A loop never ends because its condition is always true. Which statement inside the loop would make it stop? Reply with one keyword.", "answer": "break"}
+{"id": "debug_3", "suite": "debugging", "grade": "numeric", "prompt": "A function divides by a variable that can be zero. How many values of that variable make the division fail? Reply with one integer.", "answer": "1"}
+{"id": "reason_1", "suite": "reasoning", "grade": "numeric", "prompt": "A shelf holds 12 boxes. 4 are removed, and the rest are split into 4 equal groups. How many boxes are in each group? Reply with one integer.", "answer": "2"}
+{"id": "reason_2", "suite": "reasoning", "grade": "numeric", "prompt": "Three runs of 3 minutes each, then a break of 5 minutes. How many minutes in total? Reply with one integer.", "answer": "14"}
+{"id": "reason_3", "suite": "reasoning", "grade": "numeric", "prompt": "A task list has 7 items. Each day 2 items are done. After 3 days, how many items are left? Reply with one integer.", "answer": "1"}
+{"id": "vi_1", "suite": "vietnamese", "grade": "exact_word", "prompt": "Trong Python, hàm nào dùng để in ra màn hình? Trả lời bằng một từ.", "answer": "print"}
+{"id": "vi_2", "suite": "vietnamese", "grade": "exact_word", "prompt": "Từ khoá nào trong Python dùng để định nghĩa một hàm? Trả lời bằng một từ.", "answer": "def"}
+{"id": "vi_3", "suite": "vietnamese", "grade": "numeric", "prompt": "Một danh sách có 8 phần tử, lấy ra 3 phần tử. Hỏi còn lại bao nhiêu phần tử? Trả lời bằng một số.", "answer": "5"}
+{"id": "en_1", "suite": "english", "grade": "exact_word", "prompt": "Which English word means a fault in a program that makes it behave incorrectly? Reply with one word.", "answer": "bug"}
+{"id": "en_2", "suite": "english", "grade": "exact_word", "prompt": "Which English word means the process of finding and fixing faults in a program? Reply with one word.", "answer": "debugging"}
+{"id": "en_3", "suite": "english", "grade": "numeric", "prompt": "A function is called 6 times and fails twice. How many calls succeeded? Reply with one integer.", "answer": "4"}

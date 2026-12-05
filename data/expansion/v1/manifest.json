@@ -1,0 +1,31 @@
+{
+  "train": {
+    "bytes": 113325,
+    "sha256": "acd75d8d270e66a2488030e6a3741530eeab5375133a2ea1fe9435e9378ba530",
+    "records": 160
+  },
+  "dev": {
+    "bytes": 17331,
+    "sha256": "c01bd66610b2c122eed8b8b37c123c5f372729168a421b121301ba7f118bb4de",
+    "records": 25
+  },
+  "eval": {
+    "bytes": 9882,
+    "sha256": "ac6d286a5c49ce97c57f93d60bbdd9455055ab9a871d0c01d7f91484e90f8f7a",
+    "records": 15
+  },
+  "task_metadata": {
+    "bytes": 140538,
+    "sha256": "d85b32ba0c5564ec9fb5e1c6e18f0deaa7ce19de5dff9d152ad31d4dd8607f90",
+    "records": 200
+  },
+  "family_mapping": {
+    "bytes": 2927,
+    "sha256": "502b72910c1c4288fd1b6a8d465b41d6ffc72a8a32529425d73a959ea6602321",
+    "records": 40
+  },
+  "difficulty_report": {
+    "path": "artifacts\\expansion\\difficulty_report.json",
+    "sha256": "35b3af29c1bce639d65a08c21813c51874bbd88c0cebae1facfb3ee00e548097"
+  }
+}
