@@ -10,6 +10,17 @@ công khai có thể bị reset giữa phiên; mọi con số là số đo trên
 Nhãn dùng trong tài liệu: **ACTUAL** (đã đo) · **ESTIMATED** (ước lượng) · **BLOCKED** (chặn bởi
 tài nguyên) · **NOT_BUILT** (chưa có code) · **NOT_TESTED** (chưa kiểm).
 
+## 0. Lấy code (không tunnel)
+
+```bash
+git clone https://github.com/binem123/pickmeme-alpha.git
+cd pickmeme-alpha
+```
+
+Bản ổn định chỉ nằm trên git: không tunnel URL, không notebook Colab, không endpoint công khai bị
+reset giữa phiên. `artifacts/`, checkpoint và trọng số không nằm trong git (xem `.gitignore`);
+chạy lại các lệnh ở mục 6 trên máy mình để sinh lại, rồi đối chiếu SHA-256 manifest.
+
 ## 1. Trạng thái
 
 | Hạng mục | Nhãn | Thực tế |
